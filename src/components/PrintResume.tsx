@@ -1,61 +1,167 @@
 import {
+  EDUCATION,
   EXPERIENCE_TIMELINE,
-  IMPACT_METRICS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
 } from '../data/profile';
 
-/**
- * 仅供浏览器 @media print / 导出 PDF 使用的 A4 高密度纯白纸面简历视图
- */
-export function PrintResume() {
+const SELECTED_PRINT_PROJECT_IDS = [
+  'p0',
+  'p-quote',
+  'p5',
+  'p2',
+  'p6',
+  'p1',
+] as const;
+
+function stripSysPrefix(title: string): string {
+  return title.replace(/^\[SYS-\d+\]\s*/i, '');
+}
+
+function PrintSectionHeading({ title }: { title: string }) {
   return (
-    <div className="print-only text-[#111827]">
-      {/* Header */}
-      <header className="border-b border-[#111827] pb-3">
-        <div className="flex items-baseline justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">{PROFILE.name}</h1>
-            <p className="mt-0.5 text-sm font-semibold text-[#2563EB]">{PROFILE.role}</p>
+    <h2 className="mb-2 border-b border-slate-300 border-l-[3px] border-l-[#165dff] pl-2 pb-0.5 text-[11pt] font-bold tracking-wide text-slate-900">
+      {title}
+    </h2>
+  );
+}
+
+export function PrintResume() {
+  const topProjects = SELECTED_PRINT_PROJECT_IDS.map((id) =>
+    PROJECTS.find((p) => p.id === id),
+  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const primaryEdu = EDUCATION[0];
+
+  return (
+    <div className="print-only mx-auto max-w-[794px] bg-white text-slate-900 font-sans">
+      {/* Header: Complete Personal Info, Target Role & 1-Inch Photo Slot */}
+      <header className="print-avoid-break flex items-center justify-between gap-4 border-b-2 border-slate-900 pb-2.5 mb-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <h1 className="text-[21pt] font-bold tracking-tight text-slate-900 leading-none">
+              {PROFILE.name}
+            </h1>
+            <p className="text-[10pt] font-semibold text-[#165dff]">
+              求职意向：AI Agent 工程 / FDE 前沿部署 / 全栈系统工程师
+            </p>
           </div>
-          <div className="text-right font-mono text-[9pt] text-[#374151]">
-            <div>
-              {PROFILE.location} · {PROFILE.phone}
+
+          <div className="mt-2 grid grid-cols-1 gap-y-0.5 text-[8.8pt] text-slate-700">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+              <span>
+                <strong className="font-semibold text-slate-900">现居：</strong>
+                {PROFILE.location}
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                <strong className="font-semibold text-slate-900">学历：</strong>
+                {primaryEdu.degree}
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                <strong className="font-semibold text-slate-900">院校：</strong>
+                {primaryEdu.school} · {primaryEdu.major}
+              </span>
             </div>
-            <div>
-              {PROFILE.email} · WeChat: {PROFILE.wechat}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[8.4pt]">
+              <span>
+                <strong className="font-sans font-semibold text-slate-900">手机：</strong>
+                {PROFILE.phone}
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                <strong className="font-sans font-semibold text-slate-900">邮箱：</strong>
+                {PROFILE.email}
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                <strong className="font-sans font-semibold text-slate-900">微信：</strong>
+                {PROFILE.wechat}
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                <strong className="font-sans font-semibold text-slate-900">GitHub：</strong>
+                {PROFILE.githubDisplay}
+              </span>
             </div>
-            <div>{PROFILE.githubDisplay}</div>
           </div>
         </div>
-        <p className="mt-2 text-[9.5pt] leading-relaxed text-[#374151]">{PROFILE.summary}</p>
+
+        {PROFILE.avatar ? (
+          <div className="h-[96px] w-[72px] shrink-0 overflow-hidden rounded-[2px] border border-slate-300 bg-slate-50">
+            <img
+              src={PROFILE.avatar}
+              alt={PROFILE.name}
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+        ) : (
+          <div className="flex h-[96px] w-[72px] shrink-0 flex-col items-center justify-center rounded-[2px] border border-dashed border-slate-400 bg-slate-50 text-center text-[7.5pt] leading-tight text-slate-400">
+            <span>一寸证件照</span>
+            <span className="mt-0.5 text-[6.8pt]">预留位置</span>
+          </div>
+        )}
       </header>
 
-      {/* Core Quantified Highlights */}
-      <section className="mt-3 grid grid-cols-4 gap-2 border-b border-[#D1D5DB] pb-3">
-        {IMPACT_METRICS.map((m) => (
-          <div key={m.id}>
-            <div className="font-mono text-base font-bold tabular-nums">{m.value}</div>
-            <div className="text-[8.5pt] font-semibold">{m.label}</div>
-          </div>
-        ))}
+      {/* Education */}
+      <section className="print-avoid-break mb-2.5">
+        <PrintSectionHeading title="教育背景" />
+        <div className="space-y-1">
+          {EDUCATION.map((edu) => (
+            <div key={edu.school}>
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="text-[9.5pt] font-bold text-slate-900">
+                  {edu.school} · {edu.major} · {edu.degree}
+                </div>
+                <span className="shrink-0 font-mono text-[8.5pt] text-slate-600">
+                  {edu.period}
+                </span>
+              </div>
+              <p className="mt-0.5 text-[8.6pt] text-slate-700 leading-snug">
+                {edu.note}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* Experience Timeline */}
-      <section className="mt-3 border-b border-[#D1D5DB] pb-3">
-        <h2 className="font-mono text-[9.5pt] font-bold uppercase tracking-wider text-[#111827]">
-          工程实践经历
-        </h2>
-        <div className="mt-2 space-y-2.5">
+      {/* Skills */}
+      <section className="print-avoid-break mb-2.5">
+        <PrintSectionHeading title="专业技能" />
+        <div className="grid grid-cols-1 gap-1 text-[8.7pt] leading-snug">
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.id}>
+              <span className="font-semibold text-slate-900">
+                {group.domain}：
+              </span>
+              <span className="text-slate-700">
+                {group.items.map((item) => item.name).join(' · ')}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section className="mb-2.5">
+        <PrintSectionHeading title="工作与实习经历" />
+        <div className="space-y-1.5">
           {EXPERIENCE_TIMELINE.map((exp) => (
-            <div key={exp.period}>
-              <div className="flex items-baseline justify-between text-[9.5pt]">
-                <span className="font-bold">{exp.title}</span>
-                <span className="font-mono text-[8.5pt] text-[#4B5563]">{exp.period}</span>
+            <div key={exp.title} className="print-avoid-break">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-[9.5pt] font-bold text-slate-900">
+                  {exp.title}
+                </span>
+                <span className="shrink-0 font-mono text-[8.4pt] text-slate-600">
+                  {exp.period}
+                </span>
               </div>
-              <div className="text-[8.5pt] text-[#4B5563]">{exp.scope}</div>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[9pt] text-[#1F2937]">
+              <div className="text-[8.3pt] font-medium text-slate-600 mb-0.5">
+                {exp.scope}
+              </div>
+              <ul className="space-y-0.5 pl-4 text-[8.6pt] text-slate-800 list-disc leading-snug">
                 {exp.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
@@ -65,46 +171,53 @@ export function PrintResume() {
         </div>
       </section>
 
-      {/* Key Projects */}
-      <section className="mt-3 border-b border-[#D1D5DB] pb-3">
-        <h2 className="font-mono text-[9.5pt] font-bold uppercase tracking-wider text-[#111827]">
-          核心代表项目（已脱敏）
-        </h2>
-        <div className="mt-2 space-y-2.5">
-          {PROJECTS.slice(0, 6).map((p) => (
-            <div key={p.id}>
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[9.5pt] font-bold">
-                  [{p.code}] {p.title}
-                </span>
-                <span className="shrink-0 font-mono text-[8.5pt] text-[#4B5563]">
-                  {p.metrics.map((m) => m.value).join(' · ')}
+      {/* Core Projects */}
+      <section className="mb-2.5">
+        <PrintSectionHeading title="核心项目经历" />
+        <div className="space-y-2">
+          {topProjects.map((project) => (
+            <div key={project.id} className="print-avoid-break">
+              <div className="flex items-baseline justify-between gap-3">
+                <div className="text-[9.4pt] font-bold text-slate-900">
+                  {stripSysPrefix(project.title)}
+                </div>
+                <span className="shrink-0 text-[8.2pt] font-medium text-slate-600">
+                  {project.role}
                 </span>
               </div>
-              <p className="text-[8.8pt] leading-snug text-[#374151]">{p.summary}</p>
-              <div className="mt-0.5 font-mono text-[8pt] text-[#4B5563]">
-                技术栈：{p.stack.join(' / ')}
+
+              <div className="mt-0.5 font-mono text-[7.9pt] font-semibold text-[#165dff]">
+                {project.metrics
+                  .slice(0, 2)
+                  .map((m) => `${m.label}: ${m.value}`)
+                  .join(' · ')}
               </div>
+
+              <div className="mt-0.5 font-mono text-[7.9pt] text-slate-600">
+                技术栈：{project.stack.slice(0, 6).join(' / ')}
+              </div>
+
+              <ul className="mt-0.5 space-y-0.5 pl-4 text-[8.6pt] text-slate-800 list-disc leading-snug">
+                <li>
+                  <span className="font-semibold text-slate-900">核心方案：</span>
+                  {project.summary}
+                </li>
+                <li>
+                  <span className="font-semibold text-slate-900">关键突破与成效：</span>
+                  {project.highlights[0]} {project.outcome}
+                </li>
+              </ul>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Skills */}
-      <section className="mt-3">
-        <h2 className="font-mono text-[9.5pt] font-bold uppercase tracking-wider text-[#111827]">
-          核心技能矩阵
-        </h2>
-        <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[8.8pt]">
-          {SKILL_GROUPS.map((g) => (
-            <div key={g.id}>
-              <span className="font-bold">{g.domain}：</span>
-              <span className="text-[#374151]">
-                {g.items.map((i) => i.name).join('、')}
-              </span>
-            </div>
-          ))}
-        </div>
+      {/* Personal Summary & Engineering Philosophy */}
+      <section className="print-avoid-break">
+        <PrintSectionHeading title="个人总结与工程理念" />
+        <p className="text-[8.7pt] leading-relaxed text-slate-800">
+          {PROFILE.summary}
+        </p>
       </section>
     </div>
   );

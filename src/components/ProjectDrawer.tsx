@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Layers, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Compass, Layers, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/profile';
 import { ProjectArchitectureDiagram } from './ProjectDiagrams';
+import { ProjectPrototypePreview, hasProjectPrototype } from './ProjectPrototypes';
 
 interface ProjectDrawerProps {
   project: ProjectItem | null;
@@ -15,6 +16,11 @@ export function ProjectDrawer({
   onSelectProject,
 }: ProjectDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [visualTab, setVisualTab] = useState<'diagram' | 'prototype'>('diagram');
+
+  useEffect(() => {
+    setVisualTab('diagram');
+  }, [project?.id]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -132,31 +138,89 @@ export function ProjectDrawer({
             </div>
 
             <div className="mt-6 space-y-6">
-              {/* 00 Architecture Diagram */}
+              {/* 00 Architecture Diagram / Interactive Prototype Switcher */}
               <section>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div
                     className="font-mono text-[11px] uppercase tracking-wider"
                     style={{ color: 'var(--accent)' }}
                   >
-                    00 / 系统架构与数据流拓扑图
+                    {visualTab === 'diagram'
+                      ? '00 / 系统架构与数据流拓扑图'
+                      : '00 / 一线交互原型预览（已脱敏）'}
                   </div>
-                  <span
-                    className="font-mono text-[10px]"
-                    style={{ color: 'var(--text-muted)' }}
+                  {hasProjectPrototype(project.id) ? (
+                    <div
+                      className="inline-flex border p-0.5 font-mono text-[11px]"
+                      style={{
+                        backgroundColor: 'var(--bg-canvas)',
+                        borderColor: 'var(--border-hairline)',
+                      }}
+                      role="tablist"
+                      aria-label="切换架构图与交互原型"
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={visualTab === 'diagram'}
+                        onClick={() => setVisualTab('diagram')}
+                        className="px-2.5 py-1 transition-colors"
+                        style={{
+                          backgroundColor:
+                            visualTab === 'diagram' ? 'var(--accent-solid)' : 'transparent',
+                          color:
+                            visualTab === 'diagram' ? '#FFFFFF' : 'var(--text-secondary)',
+                        }}
+                      >
+                        架构与数据流图
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={visualTab === 'prototype'}
+                        onClick={() => setVisualTab('prototype')}
+                        className="px-2.5 py-1 transition-colors"
+                        style={{
+                          backgroundColor:
+                            visualTab === 'prototype' ? 'var(--accent-solid)' : 'transparent',
+                          color:
+                            visualTab === 'prototype' ? '#FFFFFF' : 'var(--text-secondary)',
+                        }}
+                      >
+                        界面原型交互预览
+                      </button>
+                    </div>
+                  ) : (
+                    <span
+                      className="font-mono text-[10px]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      DESENSITIZED BLUEPRINT · SVG
+                    </span>
+                  )}
+                </div>
+
+                {visualTab === 'diagram' ? (
+                  <div
+                    className="diagram-grid-bg mt-2.5 overflow-x-auto border p-3"
+                    style={{
+                      backgroundColor: 'var(--bg-canvas)',
+                      borderColor: 'var(--border-hairline)',
+                    }}
                   >
-                    DESENSITIZED BLUEPRINT · SVG
-                  </span>
-                </div>
-                <div
-                  className="diagram-grid-bg mt-2.5 overflow-x-auto border p-3"
-                  style={{
-                    backgroundColor: 'var(--bg-canvas)',
-                    borderColor: 'var(--border-hairline)',
-                  }}
-                >
-                  <ProjectArchitectureDiagram projectId={project.id} />
-                </div>
+                    <ProjectArchitectureDiagram projectId={project.id} />
+                  </div>
+                ) : (
+                  <div
+                    className="mt-2.5 border p-3"
+                    style={{
+                      backgroundColor: 'var(--bg-canvas)',
+                      borderColor: 'var(--border-hairline)',
+                    }}
+                  >
+                    <ProjectPrototypePreview projectId={project.id} />
+                  </div>
+                )}
               </section>
 
               {/* 01 Problem */}
@@ -200,6 +264,40 @@ export function ProjectDrawer({
                   ))}
                 </ul>
               </section>
+
+              {/* Product Decisions & Field Adoption (when present) */}
+              {project.productDecisions && project.productDecisions.length > 0 && (
+                <section
+                  className="border p-4"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--border-hairline)',
+                  }}
+                >
+                  <div
+                    className="font-mono text-[11px] uppercase tracking-wider"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    02.5 / 产品取舍与一线落地推进（FDE）
+                  </div>
+                  <ul className="mt-2.5 space-y-2">
+                    {project.productDecisions.map((decision) => (
+                      <li
+                        key={decision}
+                        className="flex items-start gap-2.5 text-sm leading-relaxed"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <Compass
+                          className="mt-1 h-3.5 w-3.5 shrink-0"
+                          strokeWidth={1.5}
+                          style={{ color: 'var(--accent)' }}
+                        />
+                        <span>{decision}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               {/* 03 Highlights */}
               <section>

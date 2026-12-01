@@ -3,12 +3,14 @@ import { TopNav } from './components/TopNav';
 import { HeroSection } from './components/HeroSection';
 import { ArchitectureExplorer } from './components/ArchitectureExplorer';
 import { ProjectBento } from './components/ProjectBento';
+import { FieldDecisionsSection } from './components/FieldDecisionsSection';
 import { BenchmarkSection } from './components/BenchmarkSection';
 import { SkillsAndTimeline } from './components/SkillsAndTimeline';
 import { ContactFooter } from './components/ContactFooter';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { CommandPalette } from './components/CommandPalette';
 import { PrintResume } from './components/PrintResume';
+import { SectionScrollDetent } from './components/SectionScrollDetent';
 import type { ProjectItem } from './data/profile';
 
 export function App() {
@@ -48,6 +50,48 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Scroll-reveal observer with immediate visibility for above-the-fold and safe fallback
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!els.length) return;
+
+    const reveal = (el: HTMLElement) => {
+      el.dataset.reveal = 'visible';
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      els.forEach(reveal);
+      return;
+    }
+
+    const vh = window.innerHeight || 900;
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.95) {
+        reveal(el);
+      }
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            reveal(entry.target as HTMLElement);
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    els.forEach((el) => {
+      if (el.dataset.reveal !== 'visible') {
+        io.observe(el);
+      }
+    });
+
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="min-h-[100dvh]">
       <TopNav
@@ -61,6 +105,7 @@ export function App() {
         <HeroSection onPrintResume={handlePrintResume} />
         <ArchitectureExplorer />
         <ProjectBento onSelectProject={(p) => setActiveProject(p)} />
+        <FieldDecisionsSection onSelectProject={(p) => setActiveProject(p)} />
         <BenchmarkSection />
         <SkillsAndTimeline />
       </main>
@@ -80,6 +125,8 @@ export function App() {
         onToggleTheme={toggleTheme}
         onPrintResume={handlePrintResume}
       />
+
+      <SectionScrollDetent />
 
       <PrintResume />
     </div>

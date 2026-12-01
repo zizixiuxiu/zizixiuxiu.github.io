@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, FileDown, Github, Mail, MessageSquare, Phone } from 'lucide-react';
+import { ArrowRight, Check, Copy, FileDown, Github, Mail, MessageSquare, Phone } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 interface ContactFooterProps {
@@ -20,49 +20,71 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
   };
 
   return (
-    <footer id="contact" className="no-print py-14 sm:py-16">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div
-              className="font-mono text-xs uppercase tracking-widest"
-              style={{ color: 'var(--accent)' }}
-            >
-              05 / INTERVIEW & CONTACT
-            </div>
-            <h2
-              className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              欢迎预约技术面试或架构复盘交流
-            </h2>
-            <p
-              className="mt-2 max-w-xl text-sm leading-relaxed"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              可通过下方任意方式联系我，或点击导出规范排版 A4 PDF 简历用于内部流转评估。
-            </p>
-          </div>
+    <footer
+      id="contact"
+      className="no-print relative overflow-hidden py-16 sm:py-22"
+      style={{ backgroundColor: 'var(--bg-surface)' }}
+    >
+      {/* Subtle Oversized Editorial Watermark */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 120"
+        className="pointer-events-none absolute top-10 left-8 hidden h-48 w-48 lg:block"
+        style={{ color: 'var(--accent)', opacity: 0.06 }}
+      >
+        <path
+          d="M24 96 L96 24 M44 24 H96 V76"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="12"
+          strokeLinecap="square"
+        />
+      </svg>
 
-          <button
-            type="button"
-            onClick={onPrintResume}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 self-start px-5 text-sm font-medium text-white transition-opacity hover:opacity-90 lg:self-auto"
-            style={{ backgroundColor: 'var(--accent-solid)' }}
+      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
+        {/* Centered Editorial Closing CTA */}
+        <div className="mx-auto max-w-2xl text-center" data-reveal>
+          <div
+            className="font-mono text-xs uppercase tracking-widest"
+            style={{ color: 'var(--accent)' }}
           >
-            <FileDown className="h-4 w-4" strokeWidth={1.5} />
-            <span>导出 A4 简历 PDF</span>
-          </button>
+            06 / 让工程能力，进入下一步
+          </div>
+          <h2
+            className="mt-3 text-3xl font-medium leading-[1.32] tracking-[-0.03em] sm:text-[40px]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            <span className="block">下一套核心系统，</span>
+            <span className="mt-1 block">从这次交流开始。</span>
+          </h2>
+          <p
+            className="mx-auto mt-3.5 max-w-lg text-sm leading-relaxed"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            可通过下方任意方式联系我预约技术面试或架构复盘，或直接导出规范排版 A4 PDF 简历。
+          </p>
+
+          <div className="mt-7 flex justify-center">
+            <button
+              type="button"
+              onClick={onPrintResume}
+              className="lp-btn-primary inline-flex h-11 items-center justify-center gap-2 px-6 text-sm font-medium"
+            >
+              <FileDown className="h-4 w-4" strokeWidth={1.6} />
+              <span>导出 A4 简历 PDF</span>
+              <ArrowRight className="lp-arrow h-4 w-4" strokeWidth={1.6} />
+            </button>
+          </div>
         </div>
 
-        {/* Contact Ledger Row (No outer double-box) */}
-        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Contact Ledger Row */}
+        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
           <button
             type="button"
             onClick={() => handleCopy('email', PROFILE.email)}
-            className="flex items-center justify-between border px-4 py-3.5 text-left transition-colors"
+            className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
             style={{
-              backgroundColor: 'var(--bg-surface)',
+              backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-hairline)',
             }}
           >
@@ -91,9 +113,9 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
           <button
             type="button"
             onClick={() => handleCopy('wechat', PROFILE.wechat)}
-            className="flex items-center justify-between border px-4 py-3.5 text-left transition-colors"
+            className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
             style={{
-              backgroundColor: 'var(--bg-surface)',
+              backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-hairline)',
             }}
           >
@@ -122,9 +144,9 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
           <button
             type="button"
             onClick={() => handleCopy('phone', PROFILE.phone)}
-            className="flex items-center justify-between border px-4 py-3.5 text-left transition-colors"
+            className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
             style={{
-              backgroundColor: 'var(--bg-surface)',
+              backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-hairline)',
             }}
           >
@@ -154,9 +176,9 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between border px-4 py-3.5 text-left transition-colors"
+            className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
             style={{
-              backgroundColor: 'var(--bg-surface)',
+              backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-hairline)',
             }}
           >
@@ -179,17 +201,17 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
         </div>
 
         <div
-          className="mt-8 flex flex-col justify-between gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center"
+          className="mt-10 flex flex-col justify-between gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center"
           style={{
             borderColor: 'var(--border-hairline)',
             color: 'var(--text-muted)',
           }}
         >
           <span className="font-mono">
-            {PROFILE.handle} · All architecture diagrams & benchmarks are desensitized from verified systems.
+            {PROFILE.handle} · All architecture diagrams, benchmarks &amp; prototypes are desensitized from verified systems.
           </span>
           <span className="font-mono">
-            Edit src/data/profile.ts to update personal identity placeholders.
+            {PROFILE.location} · 重庆工程学院 · 智能科学与技术（2026 届本科）
           </span>
         </div>
       </div>

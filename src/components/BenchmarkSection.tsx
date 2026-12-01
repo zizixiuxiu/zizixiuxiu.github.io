@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { Gauge, ShieldAlert } from 'lucide-react';
-import { BENCHMARK_COMPARE, VERIFICATION_COVERAGE } from '../data/profile';
+import { Activity, Gauge, ShieldAlert } from 'lucide-react';
+import {
+  BENCHMARK_COMPARE,
+  SYSTEM_BENCHMARKS,
+  VERIFICATION_COVERAGE,
+} from '../data/profile';
 
 export function BenchmarkSection() {
   const [scaleMode, setScaleMode] = useState<'linear' | 'log'>('linear');
@@ -16,35 +20,38 @@ export function BenchmarkSection() {
   return (
     <section
       id="benchmarks"
-      className="no-print border-b py-14 sm:py-18"
-      style={{ borderColor: 'var(--border-hairline)' }}
+      className="no-print border-b py-16 sm:py-22"
+      style={{
+        backgroundColor: 'var(--bg-band-deep)',
+        borderColor: 'var(--border-hairline)',
+      }}
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div>
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
+        <div data-reveal>
           <div
             className="font-mono text-xs uppercase tracking-widest"
             style={{ color: 'var(--accent)' }}
           >
-            03 / MEASURED BENCHMARKS & QUALITY GATE
+            04 / MEASURED BENCHMARKS & QUALITY GATE
           </div>
           <h2
-            className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"
+            className="mt-2.5 text-2xl font-medium tracking-[-0.025em] sm:text-[34px] sm:leading-[1.3]"
             style={{ color: 'var(--text-primary)' }}
           >
             实测性能基线与确定性质量覆盖
           </h2>
           <p
-            className="mt-2 max-w-2xl text-sm leading-relaxed"
+            className="mt-2.5 max-w-2xl text-sm leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
-            所有数据均来自真实生产排产样本与回归测试库实测结果，拒绝模糊定性描述。
+            所有数据均来自生产数据样本、隔离压测脚本与自动化回归套件实测结果，拒绝模糊定性描述。
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12" data-reveal>
           {/* Left: Parser Speedup Benchmark */}
           <div
-            className="flex flex-col justify-between border p-5 lg:col-span-6"
+            className="flex flex-col justify-between rounded-[5px] border p-5 lg:col-span-6"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-hairline)',
@@ -222,11 +229,11 @@ export function BenchmarkSection() {
               </span>
             </div>
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-4 space-y-3">
               {VERIFICATION_COVERAGE.map((item) => (
                 <div
                   key={item.id}
-                  className="border-b pb-4 last:border-b-0 last:pb-0"
+                  className="border-b pb-3 last:border-b-0 last:pb-0"
                   style={{ borderColor: 'var(--border-hairline)' }}
                 >
                   <div className="flex items-baseline justify-between gap-3">
@@ -244,7 +251,7 @@ export function BenchmarkSection() {
                     </div>
                   </div>
                   <div
-                    className="mt-2 h-1.5 w-full"
+                    className="mt-1.5 h-1.5 w-full"
                     style={{ backgroundColor: 'var(--bg-code)' }}
                   >
                     <div
@@ -256,7 +263,7 @@ export function BenchmarkSection() {
                     />
                   </div>
                   <p
-                    className="mt-1.5 text-xs leading-relaxed"
+                    className="mt-1 text-xs leading-relaxed"
                     style={{ color: 'var(--text-muted)' }}
                   >
                     {item.note}
@@ -265,6 +272,93 @@ export function BenchmarkSection() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Bottom 3-Col Live System Benchmarks Grid */}
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3" data-reveal>
+          {SYSTEM_BENCHMARKS.map((card) => (
+            <article
+              key={card.id}
+              className="lp-card flex flex-col justify-between border p-5"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-hairline)',
+              }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                  <span className="font-semibold" style={{ color: 'var(--accent)' }}>
+                    {card.projectCode}
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1"
+                    style={{ color: 'var(--status-ok)' }}
+                  >
+                    <Activity className="h-3 w-3" strokeWidth={1.6} />
+                    LIVE MEASURED
+                  </span>
+                </div>
+
+                <h3
+                  className="mt-2 text-sm font-semibold leading-snug"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {card.title}
+                </h3>
+
+                <div
+                  className="mt-3.5 border p-3"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--border-hairline)',
+                  }}
+                >
+                  <div
+                    className="font-mono text-2xl font-semibold tracking-tight tabular-nums"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {card.headlineValue}
+                  </div>
+                  <div
+                    className="mt-1 text-xs"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {card.headlineLabel}
+                  </div>
+                </div>
+
+                <dl className="mt-3.5 space-y-2">
+                  {card.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="flex items-baseline justify-between gap-3 border-t pt-2 first:border-t-0 first:pt-0"
+                      style={{ borderColor: 'var(--border-hairline)' }}
+                    >
+                      <dt className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        {m.label}
+                      </dt>
+                      <dd
+                        className="shrink-0 font-mono text-xs font-semibold tabular-nums"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {m.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div
+                className="mt-4 border-t pt-3 font-mono text-[10.5px] leading-relaxed"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                {card.method}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

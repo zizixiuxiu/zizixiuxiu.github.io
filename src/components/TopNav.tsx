@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Command, FileDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Command, FileDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 interface TopNavProps {
@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { href: '#overview', label: '概览' },
   { href: '#architecture', label: '架构演示' },
   { href: '#projects', label: '代表项目' },
+  { href: '#field-decisions', label: '一线实干' },
   { href: '#benchmarks', label: '工程基线' },
   { href: '#resume', label: '技能与履历' },
 ];
@@ -24,33 +25,58 @@ export function TopNav({
   onPrintResume,
 }: TopNavProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
 
   return (
     <header
-      className="no-print sticky top-0 z-40 border-b"
+      className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
         backgroundColor: 'var(--bg-canvas)',
         borderColor: 'var(--border-hairline)',
       }}
     >
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <a
           href="#overview"
-          className="flex items-center gap-2.5 text-sm font-medium tracking-tight transition-opacity hover:opacity-80"
+          className="flex items-center gap-3 text-sm font-medium tracking-tight transition-opacity hover:opacity-85"
           style={{ color: 'var(--text-primary)' }}
         >
           <span
-            className="inline-block h-2 w-2 rounded-full"
-            style={{ backgroundColor: 'var(--status-ok)' }}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] font-mono text-[11px] font-semibold text-white"
+            style={{ backgroundColor: 'var(--accent-solid)' }}
             aria-hidden="true"
-          />
-          <span className="font-mono text-xs tracking-wider" style={{ color: 'var(--text-muted)' }}>
-            {PROFILE.handle}
+          >
+            MQ
           </span>
+          <span className="font-semibold">{PROFILE.name}</span>
           <span className="hidden sm:inline" style={{ color: 'var(--border-strong)' }}>
-            /
+            |
           </span>
-          <span className="hidden font-semibold sm:inline">{PROFILE.name}</span>
+          <span
+            className="hidden text-xs font-medium tracking-wide sm:inline"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            个人工程作品集
+          </span>
         </a>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="主导航">
@@ -58,7 +84,7 @@ export function TopNav({
             <a
               key={item.href}
               href={item.href}
-              className="text-xs font-medium tracking-wide transition-colors"
+              className="text-[13px] font-medium tracking-wide transition-colors"
               style={{ color: 'var(--text-secondary)' }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.color = 'var(--text-primary)';
@@ -76,7 +102,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden h-8 items-center gap-2 border px-2.5 text-xs transition-colors sm:inline-flex"
+            className="lp-btn-ghost hidden h-8 items-center gap-2 border px-2.5 text-xs sm:inline-flex"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-hairline)',
@@ -93,7 +119,7 @@ export function TopNav({
             type="button"
             data-theme-toggle="true"
             onClick={onToggleTheme}
-            className="inline-flex h-8 w-8 items-center justify-center border transition-colors"
+            className="lp-btn-ghost inline-flex h-8 w-8 items-center justify-center border"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-hairline)',
@@ -112,16 +138,16 @@ export function TopNav({
           <button
             type="button"
             onClick={onPrintResume}
-            className="inline-flex h-8 items-center gap-1.5 px-3 text-xs font-medium text-white transition-opacity hover:opacity-90"
-            style={{ backgroundColor: 'var(--accent-solid)' }}
+            className="lp-btn-primary inline-flex h-8 items-center gap-1.5 px-3.5 text-xs font-medium"
           >
             <FileDown className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>导出简历</span>
+            <ArrowRight className="lp-arrow hidden h-3 w-3 sm:inline" strokeWidth={1.6} />
           </button>
 
           <button
             type="button"
-            className="inline-flex h-8 w-8 items-center justify-center border md:hidden"
+            className="lp-btn-ghost inline-flex h-8 w-8 items-center justify-center border md:hidden"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-hairline)',
@@ -140,9 +166,20 @@ export function TopNav({
         </div>
       </div>
 
+      {/* Bottom 2px Live Reading Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 -bottom-[1px] left-0 h-[2px] origin-left"
+        style={{
+          backgroundColor: 'var(--accent)',
+          transform: `scaleX(${scrollProgress})`,
+          transition: 'transform 80ms linear',
+        }}
+      />
+
       {mobileMenuOpen && (
         <div
-          className="border-t px-4 py-3 md:hidden"
+          className="border-t px-5 py-3 md:hidden"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-hairline)',
@@ -166,7 +203,7 @@ export function TopNav({
                 setMobileMenuOpen(false);
                 onOpenCommandPalette();
               }}
-              className="mt-1 flex items-center gap-2 border px-3 py-2 text-left text-xs"
+              className="lp-btn-ghost mt-1 flex items-center gap-2 border px-3 py-2 text-left text-xs"
               style={{
                 borderColor: 'var(--border-hairline)',
                 color: 'var(--text-secondary)',

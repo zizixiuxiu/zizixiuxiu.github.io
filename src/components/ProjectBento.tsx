@@ -8,6 +8,7 @@ import {
   type ProjectItem,
 } from '../data/profile';
 import { ProjectMiniFlow } from './ProjectDiagrams';
+import { hasProjectPrototype } from './ProjectPrototypes';
 
 interface ProjectBentoProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -23,11 +24,14 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
   return (
     <section
       id="projects"
-      className="no-print border-b py-14 sm:py-18"
-      style={{ borderColor: 'var(--border-hairline)' }}
+      className="no-print border-b py-16 sm:py-22"
+      style={{
+        backgroundColor: 'var(--bg-canvas)',
+        borderColor: 'var(--border-hairline)',
+      }}
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col gap-5" data-reveal>
           <div>
             <div
               className="font-mono text-xs uppercase tracking-widest"
@@ -36,16 +40,16 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
               02 / VERIFIED ENGINEERING SYSTEMS
             </div>
             <h2
-              className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"
+              className="mt-2.5 text-2xl font-medium tracking-[-0.025em] sm:text-[34px] sm:leading-[1.3]"
               style={{ color: 'var(--text-primary)' }}
             >
               代表工程项目与可验证架构案例
             </h2>
             <p
-              className="mt-2 max-w-2xl text-sm leading-relaxed"
+              className="mt-2.5 max-w-2xl text-sm leading-relaxed"
               style={{ color: 'var(--text-secondary)' }}
             >
-              点击任意项目卡片打开工程复盘抽屉（包含痛点拆解、系统架构、防呆设计与实测交付成果）。
+              点击任意项目卡片打开工程复盘抽屉（包含痛点拆解、系统架构、防呆设计与交互原型）。
             </p>
           </div>
 
@@ -61,7 +65,7 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className="inline-flex h-8 items-center gap-1.5 border px-3 text-xs font-medium transition-colors"
+                  className="lp-btn-ghost inline-flex h-8 items-center gap-1.5 rounded-[4px] border px-3 text-xs font-medium transition-colors"
                   style={{
                     backgroundColor: active ? 'var(--accent-solid)' : 'var(--bg-surface)',
                     borderColor: active ? 'var(--accent-solid)' : 'var(--border-hairline)',
@@ -84,7 +88,7 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
         </div>
 
         {/* Asymmetric Bento Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6" data-reveal>
           {filteredProjects.map((project) => {
             const isWide = selectedCategory === '全部' && project.featured;
             return (
@@ -96,18 +100,10 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
                   type="button"
                   data-project-card={project.id}
                   onClick={() => onSelectProject(project)}
-                  className="group flex h-full w-full flex-col justify-between border p-5 text-left transition-colors"
+                  className="lp-card group flex h-full w-full flex-col justify-between border p-5 text-left"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--border-hairline)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)';
-                    e.currentTarget.style.borderColor = 'var(--border-strong)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--bg-surface)';
-                    e.currentTarget.style.borderColor = 'var(--border-hairline)';
                   }}
                 >
                   <div>
@@ -125,12 +121,26 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
                           {project.category}
                         </span>
                       </div>
-                      <span
-                        className="font-mono text-[11px] tabular-nums"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        {project.year}
-                      </span>
+                      <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                        {hasProjectPrototype(project.id) && (
+                          <span
+                            className="border px-1.5 py-0.5 text-[10px]"
+                            style={{
+                              backgroundColor: 'var(--accent-soft)',
+                              borderColor: 'var(--accent)',
+                              color: 'var(--accent)',
+                            }}
+                          >
+                            含交互原型
+                          </span>
+                        )}
+                        <span
+                          className="font-mono text-[11px] tabular-nums"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          {project.year}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Title & Subtitle */}

@@ -377,7 +377,7 @@ export function PipelineFlowSvg({
     ];
     return renderDiagramCanvas({
       idPrefix: 'pipe-plat',
-      viewBox: '0 0 1120 226',
+      viewBox: '0 0 1120 236',
       zones,
       edges,
       nodes,
@@ -409,7 +409,7 @@ export function PipelineFlowSvg({
     ];
     return renderDiagramCanvas({
       idPrefix: 'pipe-erp',
-      viewBox: '0 0 1120 226',
+      viewBox: '0 0 1120 236',
       zones,
       edges,
       nodes,
@@ -441,7 +441,7 @@ export function PipelineFlowSvg({
     ];
     return renderDiagramCanvas({
       idPrefix: 'pipe-vq',
-      viewBox: '0 0 1120 226',
+      viewBox: '0 0 1120 236',
       zones,
       edges,
       nodes,
@@ -473,7 +473,7 @@ export function PipelineFlowSvg({
     ];
     return renderDiagramCanvas({
       idPrefix: 'pipe-pw',
-      viewBox: '0 0 1120 226',
+      viewBox: '0 0 1120 236',
       zones,
       edges,
       nodes,
@@ -485,15 +485,15 @@ export function PipelineFlowSvg({
 
   // local-first
   const zones: DiagramZoneDef[] = [
-    { x: 12, y: 10, w: 1096, h: 205, label: '127.0.0.1 ZERO-OUTBOUND PRIVACY BOUNDARY · 0 BYTES SENT TO CLOUD', tone: 'ok' },
+    { x: 12, y: 10, w: 1096, h: 205, label: '127.0.0.1 ZERO-OUTBOUND · 客户沟通本地沉淀与无损转交 AI 开发链路', tone: 'ok' },
   ];
   const nodes: DiagramNodeDef[] = [
     { id: 'l0', stepIdx: 0, x: 26, y: 66, w: 156, h: 64, tag: 'STEP 01 · LOOPBACK', title: '127.0.0.1 网关', sub: 'Strict Same-Origin' },
     { id: 'l1', stepIdx: 1, x: 210, y: 66, w: 158, h: 64, tag: 'STEP 02 · CIPHER', title: 'SQLCipher 只读', sub: 'AES-256 快照挂载' },
-    { id: 'l2', stepIdx: 2, x: 396, y: 66, w: 162, h: 64, tag: 'STEP 03 · CODEC', title: '多媒体离线解码', sub: 'SILK→WAV · wxgf→JPG' },
-    { id: 'l3', stepIdx: 3, x: 586, y: 66, w: 166, h: 64, tag: 'STEP 04 · ON-DEV', title: 'Swift 端侧 ASR', sub: 'Apple SpeechAnalyzer', tone: 'ok' },
+    { id: 'l2', stepIdx: 2, x: 396, y: 66, w: 162, h: 64, tag: 'STEP 03 · CODEC', title: '多媒体与表格解析', sub: 'SILK→WAV · Office/图' },
+    { id: 'l3', stepIdx: 3, x: 586, y: 66, w: 166, h: 64, tag: 'STEP 04 · ON-DEV', title: 'Swift 离线语音转写', sub: 'Apple SpeechAnalyzer', tone: 'ok' },
     { id: 'l4', stepIdx: 4, x: 780, y: 66, w: 146, h: 64, tag: 'STEP 05 · FTS', title: '全文毫秒检索', sub: 'SQLite FTS < 30ms' },
-    { id: 'l5', stepIdx: 5, x: 954, y: 66, w: 140, h: 64, tag: 'STEP 06 · UI', title: '高密度工作台', sub: 'Split Ledger 60fps' },
+    { id: 'l5', stepIdx: 5, x: 954, y: 66, w: 140, h: 64, tag: 'STEP 06 · AI HANDOFF', title: '无损转交 AI 开发', sub: '结构化需求上下文', tone: 'accent' },
   ];
   const edges: DiagramEdgeDef[] = [
     { d: 'M 182 98 L 210 98', active: activeNodeIdx === 0 || activeNodeIdx === 1 },
@@ -505,7 +505,7 @@ export function PipelineFlowSvg({
   ];
   return renderDiagramCanvas({
     idPrefix: 'pipe-local',
-    viewBox: '0 0 1120 226',
+    viewBox: '0 0 1120 236',
     zones,
     edges,
     nodes,
@@ -736,7 +736,7 @@ export function ProjectArchitectureDiagram({ projectId }: { projectId: string })
         { id: 'm3', x: 184, y: 116, w: 148, h: 64, tag: 'GATE QR ONLY', title: '仓库门禁强扫码', sub: '关 PC 代发 · 持桶上限', tone: 'warn' },
         { id: 'm4', x: 364, y: 74, w: 148, h: 66, tag: 'MOBILE v3.17', title: '悬浮扫码 & 复秤退库', sub: 'ETag 304 · 32 码闭环', tone: 'ok' },
         { id: 'm5', x: 538, y: 74, w: 118, h: 66, tag: 'ACID LEDGER', title: 'node:sqlite', sub: 'BEGIN IMMEDIATE', tone: 'ok' },
-        { id: 'm6', x: 24, y: 226, w: 204, h: 64, tag: 'CONCURRENCY', title: '36 项并发与 Fuzz 测试', sub: '防双花 · cancelled 终态', tone: 'ok' },
+        { id: 'm6', x: 24, y: 226, w: 204, h: 64, tag: 'CONCURRENCY', title: '35 项并发与 Fuzz 测试', sub: '防双花 · cancelled 终态', tone: 'ok' },
         { id: 'm7', x: 248, y: 226, w: 196, h: 64, tag: 'WECOM OPS', title: '企微 30m 冷却催办', sub: '按单精确耗漆成本 CSV', tone: 'warn' },
         { id: 'm8', x: 464, y: 226, w: 192, h: 64, tag: 'VAULT', title: '加密保险库定时备份', sub: '弱网断网连续作业', tone: 'ok' },
       ];
@@ -758,16 +758,16 @@ export function ProjectArchitectureDiagram({ projectId }: { projectId: string })
     }
 
     case 'p6': {
-      // SYS-06: 127.0.0.1 Zero-Outbound Local Workbench
+      // SYS-07: Local Client Communication -> Lossless AI Handoff Workbench
       const zones: DiagramZoneDef[] = [
-        { x: 10, y: 8, w: 660, h: 232, label: '127.0.0.1 STRICT LOOPBACK SANDBOX · 0 BYTES CLOUD OUTBOUND', tone: 'ok' },
+        { x: 10, y: 8, w: 660, h: 232, label: '127.0.0.1 ZERO-OUTBOUND · 客户沟通脱敏沉淀 → 无损转交 AI 开发', tone: 'ok' },
       ];
       const nodes: DiagramNodeDef[] = [
-        { id: 'c1', x: 24, y: 40, w: 182, h: 64, tag: 'AES-256 RO', title: 'SQLCipher 挂载', sub: '多库分片只读快照' },
-        { id: 'c2', x: 244, y: 40, w: 190, h: 64, tag: 'DECODER', title: 'SILK / wxgf 转码', sub: 'Hash 缓存 + Office' },
-        { id: 'c3', x: 472, y: 40, w: 184, h: 64, tag: 'SWIFT CLI', title: '端侧离线 ASR', sub: 'Apple SpeechAnalyzer', tone: 'ok' },
-        { id: 'c4', x: 24, y: 148, w: 286, h: 66, tag: 'LOCAL FTS INDEX', title: '消息 + 文件 + 语音统一检索', sub: 'SQLite FTS 毫秒级上下文定位', tone: 'accent' },
-        { id: 'c5', x: 356, y: 148, w: 300, h: 66, tag: 'SWISS LEDGER UI', title: '双栏高密度本地工作台', sub: '波形播放 · 点击转写 · 表格预览' },
+        { id: 'c1', x: 24, y: 40, w: 182, h: 64, tag: 'AES-256 RO', title: '聊天库只读挂载', sub: 'SQLCipher 多分片快照' },
+        { id: 'c2', x: 244, y: 40, w: 190, h: 64, tag: 'MULTIMODAL', title: '语音 / 图片 / 表格解析', sub: 'SILK · wxgf · Excel/PDF' },
+        { id: 'c3', x: 472, y: 40, w: 184, h: 64, tag: 'SWIFT ASR', title: '客户长语音离线转写', sub: 'Apple SpeechAnalyzer', tone: 'ok' },
+        { id: 'c4', x: 24, y: 148, w: 286, h: 66, tag: 'LOCAL FTS INDEX', title: '客户文字 + 语音稿 + 附件聚合', sub: '秒级还原完整需求上下文', tone: 'accent' },
+        { id: 'c5', x: 356, y: 148, w: 300, h: 66, tag: 'AI HANDOFF', title: '结构化需求无损转交 AI 开发', sub: '0 泄密 · 减少人工转述丢细节', tone: 'ok' },
       ];
       const edges: DiagramEdgeDef[] = [
         { d: 'M 206 72 L 244 72', active: true },
@@ -888,16 +888,16 @@ const MINI_SCHEMATICS: Record<
       { label: '门禁扫码' },
       { label: '32 码闭环', accent: true },
     ],
-    note: '0 npm · Node v3.17 · 36 Fuzz Tests',
+    note: '0 npm · Node v3.17 · 35 Fuzz Tests',
   },
   p6: {
     steps: [
-      { label: '127.0.0.1', accent: true },
-      { label: 'SQLCipher' },
-      { label: 'Swift ASR', accent: true },
-      { label: 'FTS 检索' },
+      { label: '客户聊天/语音' },
+      { label: '本地解密+ASR', accent: true },
+      { label: '表格解析' },
+      { label: '无损转交 AI', accent: true },
     ],
-    note: '0 Bytes Outbound Privacy Loop',
+    note: '127.0.0.1 Zero-Outbound -> AI Dev',
   },
   p7: {
     steps: [

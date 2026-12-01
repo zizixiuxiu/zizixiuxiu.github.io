@@ -62,9 +62,26 @@ export interface ProjectItem {
   stack: string[];
   problem: string;
   architecture: string[];
+  productDecisions?: string[];
   highlights: string[];
   outcome: string;
   deliverables: string[];
+}
+
+export interface FieldDecisionItem {
+  id: string;
+  code: string;
+  projectId: string;
+  projectCode: string;
+  domain: string;
+  title: string;
+  before: string;
+  afterSteps: {
+    actor: string;
+    action: string;
+  }[];
+  tradeoff: string;
+  adoptionResult: string;
 }
 
 export interface SkillGroup {
@@ -85,6 +102,14 @@ export interface TimelineItem {
   highlights: string[];
 }
 
+export interface EducationItem {
+  period: string;
+  school: string;
+  degree: string;
+  major: string;
+  note?: string;
+}
+
 export interface CoverageItem {
   id: string;
   module: string;
@@ -94,35 +119,50 @@ export interface CoverageItem {
   note: string;
 }
 
+export interface SystemBenchmarkCard {
+  id: string;
+  projectCode: string;
+  title: string;
+  headlineValue: string;
+  headlineLabel: string;
+  metrics: {
+    label: string;
+    value: string;
+  }[];
+  method: string;
+}
+
 // ----------------------------------------------------------------------------
-// 1. 个人信息占位配置（请按需替换为你的真实信息）
+// 1. 个人信息配置
 // ----------------------------------------------------------------------------
 export const PROFILE = {
   /** 你的真实姓名或常用技术署名 */
-  name: '你的姓名',
-  /** 顶部左侧短标识（纯等宽文字前缀，非渐变方块） */
+  name: '王美镪',
+  /** 顶部左侧短标识（纯等宽文字前缀） */
   handle: 'ENG.PORTFOLIO',
   /** 主求职头衔 */
   role: 'AI 工程化与全栈系统工程师 · Agent / RAG 与工业自动化架构',
   /** 技术栈一句话摘要 */
   subRole: 'Python · TypeScript · React · LangGraph · Milvus · Docker · Temporal',
   /** 所在城市 */
-  location: '中国 · 所在城市',
+  location: '中国 · 重庆',
   /** 求职状态文案（显示在顶部状态点旁） */
   availability: 'Open to Work · AI Agent 工程 / FDE 前沿部署 / 全栈系统架构',
   /** 联系邮箱 */
-  email: 'your.name@example.com',
+  email: '2165254976@qq.com',
   /** GitHub 主页链接 */
-  github: 'https://github.com/your-username',
+  github: 'https://github.com/zizixiuxiu',
   /** GitHub 展示标签 */
-  githubDisplay: 'github.com/your-username',
-  /** 联系电话占位 */
-  phone: '+86 138-0000-0000',
-  /** 微信 ID 占位 */
-  wechat: 'your_wechat_id',
+  githubDisplay: 'github.com/zizixiuxiu',
+  /** 联系电话 */
+  phone: '+86 130-2831-0821',
+  /** 微信 ID */
+  wechat: 'xm321_lz',
+  /** 个人证件照路径（放到 public/avatar.jpg 后填写 '/avatar.jpg'；留空则显示预留相框） */
+  avatar: '',
   /** 供 HR 与技术面试官 10 秒快速浏览的自我定位（2 句） */
   summary:
-    '具备从生产级 AI Agent / RAG 知识库与企业制造本体建模，到分布式微服务编排、协议层自动化及工业级前端工作台的全链路独立交付能力。擅长以确定性质量门禁与高可靠工程架构解决真实产业脏数据与复杂业务闭环，实现百倍级解析加速与生产级多通道 AI 落地。',
+    '具备从生产级 AI Agent / RAG 知识库与企业制造本体建模，到分布式微服务编排、协议层自动化及工业级前端工作台的全链路独立交付能力。坚持深入一线做流程减法：把繁琐重复交给机器，把复核与拍板留给一线，让员工真正敢信、愿用 AI；配合确定性防呆门禁，在真实生产现场实现零培训高采纳与百倍级效率提升。',
   /** 右侧系统概览卡中的当前工程焦点 */
   telemetry: {
     primaryDomain: 'AI Agent Engineering + Full-Stack Systems',
@@ -160,9 +200,9 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   },
   {
     id: 'tests',
-    value: '389+',
-    label: '自动化单测与回归基线',
-    detail: '196 项 PDF 反查测试 + 193 项 ERP 预检测试 + 101 单历史金样本',
+    value: '471+',
+    label: '全栈自动化单测与回归基线',
+    detail: '196 PDF 反查 + 193 ERP 预检 + 47 越南核价对账 + 35 WMS 并发/Fuzz（另含 101 单金样本）',
   },
 ];
 
@@ -172,8 +212,8 @@ export const IMPACT_METRICS: ImpactMetric[] = [
 export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
   {
     id: 'ai-agent-rag',
-    shortLabel: '企业级 RAG 与本体 Agent',
-    title: '双图 Agentic RAG、企业制造本体与 IM 查价闭环链路',
+    shortLabel: 'AI 智能查价与问答',
+    title: '飞书/企微智能查价、选材对比与跨系统业务问答链路',
     summary:
       '融合 LangGraph 双状态图（文档解析入库 + 三路并行检索查询）、PostgreSQL 多轮持久化 Checkpoint、Milvus 双集合向量检索与 7 对象制造本体，经飞书/企微双通道向一线业务提供可追溯、防幻觉的智能查价与查单服务。',
     slaNote: 'LangGraph 双图 + 三路召回 RRF/Rerank + 三层护栏 + 向量库故障优雅降级',
@@ -310,8 +350,8 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
   },
   {
     id: 'platform',
-    shortLabel: '微服务文档编排',
-    title: '多智能体与工业文档微服务编排链路',
+    shortLabel: '群聊单据自动核算',
+    title: '飞书群聊单据自动核算、车间转码与归档交付链路',
     summary:
       '通过 IM WebSocket 网关接入群内非结构化文件与指令，由 Temporal 持久化工作流调度 12+ 独立 Docker Worker，并在交付前执行确定性质量门禁与对象存储归档。',
     slaNote: '端到端追踪码 + 并发隔离 + 每日快照/裸库 Git 秒级回滚',
@@ -432,8 +472,8 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
   },
   {
     id: 'erp-pdf',
-    shortLabel: 'ERP 协议录单与反查',
-    title: 'ERP / MES 协议级自动录单与 PDF 防呆反查链路',
+    shortLabel: 'ERP 自动录单防错',
+    title: '工厂 ERP/MES 全自动录单与生产单防错核对链路',
     summary:
       '彻底替代易受分辨率与弹窗干扰的 UI-RPA 模拟点击：直连 HTTP 协议层完成自动抽单、魔数识别、预检、录单、只读 SQL 核验与 PDF 跨页尺寸防呆反查。',
     slaNote: '192x Excel 读取加速 + 389+ 单测护航 + 101 单历史基线回归',
@@ -555,8 +595,8 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
   },
   {
     id: 'vietnam-quote',
-    shortLabel: '越南报价与 3D 装箱',
-    title: '越南海外工厂多币种智能核价、2D 排板与 3D 平板装箱链路',
+    shortLabel: '越南报价与 3D 装柜',
+    title: '越南海外工厂外贸智能报价、开料排板与 3D 装柜链路',
     summary:
       '针对越南海外定制家具工厂一线报价与装柜痛点：支持上传非标客户 Excel 自动抽取 SKU、单柜定额/整单 2D 排板双口径多币种核价、5 策略 3D 纸箱装箱优化与自研透视渲染，配合双后端持久化、HTTP 409 乐观锁与 47 项原表对账回归。',
     slaNote: 'VND/USD/RMB 多币种 · 3D AABB 透视渲染 · HTTP 409 并发锁 · 47 项对账测试',
@@ -676,11 +716,11 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
   },
   {
     id: 'paint-wms',
-    shortLabel: '油漆扫码防呆 WMS',
-    title: '油漆车间五角色三端协同与物理质量守恒扫码 WMS（v3.17）',
+    shortLabel: '油漆极简扫码领料',
+    title: '油漆车间四角色极简扫码领退料与质量守恒闭环链路',
     summary:
       '专为油漆车间一线打造的零依赖（0 npm 包）高可靠扫码防呆仓管系统：打通主管下单、调色配料、电子秤锁稳称重、仓库门禁扫码出库与喷漆工复秤退库全链路，通过 32 项错误码闭环与共用原料池质量守恒彻底消灭车间账实漂移。',
-    slaNote: '0 npm 依赖 · Node >=22.5 + node:sqlite · 5 角色 RBAC · 36 项并发/Fuzz 单测',
+    slaNote: '0 npm 依赖 · Node >=22.5 + node:sqlite · 5 角色 RBAC · 35 项并发/Fuzz 单测',
     nodes: [
       {
         id: 'pw-order',
@@ -787,24 +827,24 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
         invariants: [
           '看板超时催办内置 30 分钟去重冷却，避免一线群聊消息轰炸',
           '按单精准核算真实净耗漆重量与金额并导出 CSV，支撑工厂精细化成本复盘',
-          '36 项自动化单测（含并发与综合 Fuzz 压测）护航状态机零回归',
+          '35 项自动化单测（含并发与综合 Fuzz 压测，4.61s 全过）护航状态机零回归',
         ],
         samplePayload: `{
   "wecom_cooldown_min": 30,
   "cost_export": "order_paint_cost_202611.csv",
   "vault_backup": "ENCRYPTED_OK",
-  "tests": "36/36 PASS (incl. fuzz)"
+  "tests": "35/35 PASS (4.61s)"
 }`,
       },
     ],
   },
   {
     id: 'local-first',
-    shortLabel: '端侧零外发工作台',
-    title: '纯本地加密数据看板与离线语音转写链路',
+    shortLabel: '沟通沉淀转 AI 开发',
+    title: '客户沟通记录本地脱敏沉淀与无损转交 AI 开发链路',
     summary:
-      '专为高隐私需求场景构建：服务严格绑定 127.0.0.1，零外部云接口外发，融合 SQLCipher 实时解密、SILK/HEVC 多媒体转码与 Swift 原生端侧语音识别。',
-    slaNote: '100% 本地回环 · 零三方云 API 上传 · 原生 Apple Silicon 加速',
+      '把散落在聊天记录、长语音、报价表格与截图里的客户需求，在纯本机（127.0.0.1 零云端上传）环境下快速解密检索、离线语音转文字并结构化打包，无损转交给 AI 做需求分析与快速开发迭代。',
+    slaNote: '100% 本地回环隐私保护 · 离线语音转文字 · 客户需求无损直供 AI 开发',
     nodes: [
       {
         id: 'loopback-srv',
@@ -899,19 +939,20 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
       {
         id: 'workbench-ui',
         step: '06',
-        title: '高密度检索工作台界面',
-        tech: 'Modern Web UI + DESIGN.md',
-        latency: '60fps 交互响应',
-        role: '双栏会话列表 + 消息流时间轴 + 文件/媒体/表格一体化本地预览抽屉',
+        title: '需求结构化打包转交 AI 开发',
+        tech: 'Context Export + AI Coding Handoff',
+        latency: '100% 上下文保真',
+        role: '将筛选出的客户文字、语音转写稿、报价表与原图整理为结构化需求上下文，无损投喂 AI 快速分析与开发',
         invariants: [
-          '遵循 Swiss Ledger 高对比度设计规范，突出消息主次层级',
-          '语音条原生波形播放、点击即触发端侧转文字',
-          '全响应式布局适配宽屏检索与侧边分屏窗口',
+          '保留完整会话时间线、口述约束与附件数据，避免人工转述需求时漏掉关键细节',
+          '一键预览与复制脱敏后的需求片段，直接接入 AI Coding 工具完成原型验证与迭代',
+          '双栏工作台遵循 Swiss Ledger 高对比度规范，语音波形播放与转文字无缝联动',
         ],
         samplePayload: `{
   "view": "SplitWorkbench",
-  "active_preview": "spreadsheet_modal",
-  "memory_footprint": "LIGHT"
+  "handoff_target": "AI_CODING_AGENT",
+  "context_loss": "0%",
+  "includes": ["chat_thread", "asr_text", "parsed_xlsx"]
 }`,
       },
     ],
@@ -938,10 +979,52 @@ export const BENCHMARK_COMPARE = {
   },
 };
 
+export const SYSTEM_BENCHMARKS: SystemBenchmarkCard[] = [
+  {
+    id: 'bench-rag',
+    projectCode: 'SYS-00',
+    title: 'AI 智能查价引擎 · 3,896 SKU 确定性检索与护栏',
+    headlineValue: '30 / 30',
+    headlineLabel: '真实 SKU 查价命中（100% 离线降级可用）',
+    metrics: [
+      { label: '热查 P50 / P95', value: '473.8 / 535.2 ms' },
+      { label: '冷加载 + 首查', value: '749.8 ms' },
+      { label: '非业务闲聊拦截', value: '12 / 12 (0.043 ms)' },
+    ],
+    method: '实测口径：生产 prices.csv (3,896 SKU) + has_kb_intent 领域护栏压测',
+  },
+  {
+    id: 'bench-quote',
+    projectCode: 'SYS-03',
+    title: '越南海外核价、2D 排板与 5 策略 3D 装箱引擎',
+    headlineValue: '220.9 ms',
+    headlineLabel: '7,131 台柜体超大工程单（含 2D 排板全算）',
+    metrics: [
+      { label: '34 SKU 标准单 P50 / P95', value: '8.60 / 8.92 ms' },
+      { label: '5 策略 3D 装箱中位', value: '5.08 ms / SKU' },
+      { label: '原表逐格对账回归', value: '47 / 47 PASS (24.19s)' },
+    ],
+    method: '实测口径：calc_engine + carton_packer 10 轮中位数 + unittest 47 项自动化对账',
+  },
+  {
+    id: 'bench-wms',
+    projectCode: 'SYS-04',
+    title: '油漆零依赖 WMS · SQLite 强事务并发吞吐',
+    headlineValue: '18,383 tx/s',
+    headlineLabel: 'BEGIN IMMEDIATE 原子出库 + 审计流水双写',
+    metrics: [
+      { label: '单笔事务 P50 / P95 / P99', value: '0.039 / 0.132 / 0.177 ms' },
+      { label: '冷启建库 + 1,000 桶初始化', value: '1.93 ms' },
+      { label: '并发 / 双花 / Fuzz 套件', value: '35 / 35 PASS (4.61s)' },
+    ],
+    method: '实测口径：Node >=22.5 内置 node:sqlite WAL + 500 笔原子出库基准 + node --test',
+  },
+];
+
 export const VERIFICATION_COVERAGE: CoverageItem[] = [
   {
     id: 'pdf-audit',
-    module: 'PDF 作业单防呆反查单测',
+    module: 'PDF 作业单防呆反查单测（SYS-02）',
     count: 196,
     unit: '项单测',
     target: 196,
@@ -949,7 +1032,7 @@ export const VERIFICATION_COVERAGE: CoverageItem[] = [
   },
   {
     id: 'erp-booking',
-    module: 'ERP 协议录单与预检门禁',
+    module: 'ERP 协议录单与预检门禁（SYS-02）',
     count: 193,
     unit: '项单测',
     target: 193,
@@ -957,15 +1040,31 @@ export const VERIFICATION_COVERAGE: CoverageItem[] = [
   },
   {
     id: 'golden-orders',
-    module: '真实历史作业单回归基线',
+    module: '真实历史作业单回归基线（SYS-02）',
     count: 101,
     unit: '单样本',
     target: 101,
     note: '历史真实复杂单据全量回归（101/101 零误报通过）',
   },
   {
+    id: 'quote-parity',
+    module: '越南海外核价与原表对账（SYS-03）',
+    count: 47,
+    unit: '项单测',
+    target: 47,
+    note: '36 项真实客户 Excel 逐格对账 + 11 项系统集成测试（24.19s 全过）',
+  },
+  {
+    id: 'wms-fuzz',
+    module: '油漆 WMS 状态机与 Fuzz 回归（SYS-04）',
+    count: 35,
+    unit: '项单测',
+    target: 35,
+    note: '覆盖 14 类车间场景、并发双花竞态、物理质量守恒与 32 错误码闭环（4.61s）',
+  },
+  {
     id: 'qa-suites',
-    module: '数据中台 QA Gate 门禁套件',
+    module: '数据中台 QA Gate 门禁套件（SYS-06）',
     count: 6,
     unit: '大套件',
     target: 6,
@@ -980,7 +1079,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p0',
     code: 'SYS-00',
-    title: '企业级多模态 RAG 知识库与制造本体 AI Agent 平台',
+    title: '企业级 AI 智能查价与业务问答助手（飞书/企微双端）',
     subtitle: 'LangGraph 双状态图 + PyMilvus/PG Checkpoint + 三路并行召回 RRF/Rerank + 飞书/企微双通道',
     category: 'AI Agent 与 RAG',
     featured: true,
@@ -1016,6 +1115,10 @@ export const PROJECTS: ProjectItem[] = [
       '设计三层领域护栏与意图早退机制：拦截越界请求与非业务寒暄，强制价格口径由确定性库核验，从架构层面杜绝数值编造。',
       '打通多模态业务体验：回答支持多维选材对比、尺寸费用测算，并自动附带对应色卡缩略图与价格口径说明。',
     ],
+    productDecisions: [
+      '嵌入式零培训入口：放弃再造独立 AI 查价网站，直接接入飞书与企微现有业务群聊，让一线客服和报价员按自然口语提问即可获答，采纳门槛降到零。',
+      '可信优先于全能：价格数字一律由结构化价目库确定性兜底，查不到明确告知缺口而非让大模型“猜测报价”，并在向量库故障时自动降级，守住业务信任底线。',
+    ],
     outcome:
       '已在企业飞书与企微生产群聊稳定上线，成为一线查价、选材对比与跨系统业务问答的智能中枢，沉淀出可复用的企业级 Agentic RAG 与本体融合落地范式。',
     deliverables: [
@@ -1027,7 +1130,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p1',
     code: 'SYS-01',
-    title: '多智能体与工业文档微服务自动化平台',
+    title: '飞书群聊单据自动核算与车间转码中枢',
     subtitle: 'Temporal 持久化编排 + 12+ 隔离 Docker Worker + IM 双通道网关',
     category: '平台与自动化',
     featured: true,
@@ -1054,6 +1157,10 @@ export const PROJECTS: ProjectItem[] = [
       '支持复杂边界兜底（如无编单号源表自动切换初报价模式并显式标红警告，避免流程直接卡死）。',
       '实现容器只读代码挂载与隔离缓存目录设计，兼具安全性与高并发稳定性。',
     ],
+    productDecisions: [
+      '以“群内发文件即处理”替代网页上传：一线跟单习惯在群里收发报价单和图纸，直接监听群聊文件流自动路由并回传结果卡片，不改变任何既有协作习惯。',
+      '把技术报错翻译成业务人话：将异常堆栈统一收口为“缺哪列、为何拦截、如何修改”，让非技术岗无需找开发就能自行修复源表重试。',
+    ],
     outcome:
       '打通多部门日常表格与单据流转自动化链路，将原本依赖资深专员人工核对转码的多类重复操作收敛为稳定在线、可审计、可一键回滚的微服务平台。',
     deliverables: ['微服务架构与编排引擎', '12+ 能力 Worker 镜像', '统一监控巡检与快照回滚脚本'],
@@ -1061,7 +1168,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p2',
     code: 'SYS-02',
-    title: 'ERP / MES 协议级自动录单与 PDF 智能防呆反查引擎',
+    title: '工厂 ERP/MES 全自动录单与生产单防错核对系统',
     subtitle: '协议层直连替代脆弱 RPA · 192x 稀疏大表解析提速 · 389+ 自动化测试',
     category: '平台与自动化',
     featured: true,
@@ -1088,6 +1195,10 @@ export const PROJECTS: ProjectItem[] = [
       '跨平台消除 Windows/Linux 硬编码路径与编码差异，实现容器内无缝运行与双端消息推送。',
       '智能区分“真错废料风险”与“可放行差异”，大幅降低现场审核人员被虚假告警打断的频率。',
     ],
+    productDecisions: [
+      '主动做告警降噪：把标准定制差异与折行排版归入“不用管”静默清单，只对真正会导致车间错切废料的尺寸/厚度异常弹红警，根治一线审核员的告警疲劳。',
+      '证据链一步到位：发现真异常时自动把原单 PDF 与导出料单打包回传群聊，审核员点开就能对照确认，无需再去共享盘层层翻找。',
+    ],
     outcome:
       '以近乎零人工干预完成每日批量单据抓取、录单与多维复核，消除错切废料隐患并实现批量任务 100% 稳定交付。',
     deliverables: ['协议级自动录单引擎', 'PDF 多维防呆反查器', '389+ 用例与 101 单回归测试库'],
@@ -1095,7 +1206,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p-quote',
     code: 'SYS-03',
-    title: '越南海外工厂智能报价、2D 排板与 3D 装箱工作台（v1.5）',
+    title: '越南海外工厂外贸智能报价、开料排板与 3D 装柜系统',
     subtitle: '218 KB 算料核价内核 · 5 策略 3D 平板装箱 & AABB 透视渲染 · 多币种 & HTTP 409 并发锁',
     category: '业务系统与中台',
     featured: true,
@@ -1104,9 +1215,9 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       '为越南海外定制家具工厂打造的外贸核价与装柜一体化工作台。支持上传非标客户 Excel 自动抽取 SKU、单柜定额与整单 2D 排板双口径核价（VND/USD/RMB）、5 策略 3D 纸箱装箱优化及零 Three.js 自研透视 3D 渲染器，并针对越南跨国高延迟网络深度优化。',
     metrics: [
-      { label: '核心算料引擎', value: '218 KB + 47 单测' },
-      { label: '3D 装箱优化', value: '5 策略 + AABB 渲染' },
-      { label: '多端协同保护', value: '3 库后端 + 409 锁' },
+      { label: '核心算料引擎', value: '220.9ms / 7千台' },
+      { label: '3D 装箱优化', value: '5.08ms/SKU · AABB' },
+      { label: '原表对账回归', value: '47 / 47 PASS' },
     ],
     stack: [
       'Python',
@@ -1128,6 +1239,10 @@ export const PROJECTS: ProjectItem[] = [
       '建立 36 项原表逐格对账测试（test_excel_parity.py）+ 11 项系统测试，47/47 全通过，常规标准柜与原始 Excel 偏差控制在 ±0.02% ~ 1% 以内。',
       '彻底替代手工复杂 Excel 算料，让海外一线业务员上传客户清单即可一键生成精准报价单与 3D 装箱 CBM 清单。',
     ],
+    productDecisions: [
+      '尊重业务双口径而非强推单一模式：和国内外贸与越南报价团队对齐后，将系统拆为「前端单柜定额快报」与「后端整单 2D 排板细算」，同时满足谈单速度与采购精度。',
+      '划清人机复核边界赢得老员工信任：不鼓吹全自动替代人工，拿 12 份真实客户原表逐格验证标准柜准度，同时对烤炉饰条/异形高柜显式标黄留给人工复核跟踪。',
+    ],
     outcome:
       '已在越南海外报价与外贸跟单业务投入实战使用，将单份工程单核价与装箱核算从数小时手工查表压缩至分钟级可验证交付。',
     deliverables: [
@@ -1139,7 +1254,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p5',
     code: 'SYS-04',
-    title: '油漆车间全链路扫码防呆 WMS 系统（v3.17 三端协同）',
+    title: '油漆车间四角色极简扫码领退料管理系统（v3.17）',
     subtitle: '0 npm 依赖 Node ESM + 电子秤锁稳 + 门禁强扫码 + 5 角色 RBAC + 物理质量守恒',
     category: '业务系统与中台',
     featured: true,
@@ -1149,8 +1264,8 @@ export const PROJECTS: ProjectItem[] = [
       '深入油漆车间一线迭代至 v3.17 的高可靠扫码防呆仓管系统：零第三方 npm 依赖（Node >=22.5 + 内置 node:sqlite + 10 个领域子模块），打通主管下单、调色配料、电子秤锁稳称重、仓库门禁出库与喷漆工复秤退库全链路，彻底消灭车间领错桶与账实漂移。',
     metrics: [
       { label: '运行时依赖 / 模块', value: '0 npm · 10 子域' },
-      { label: '错误码解困闭环', value: '32 / 32 全闭环' },
-      { label: '并发与 Fuzz 回归', value: '36 项测试全过' },
+      { label: '强事务实测吞吐', value: '18,383 tx/s' },
+      { label: '并发与 Fuzz 回归', value: '35 / 35 PASS' },
     ],
     stack: [
       'Node.js >=22.5 ESM',
@@ -1169,21 +1284,25 @@ export const PROJECTS: ProjectItem[] = [
       '一线极致移动端体验（v3.17）：打造 Glacier Sapphire 浅色工业 UI（Apple Wallet 风格工单卡 + 悬浮扫码 Dock + 语音/触觉反馈），结合 ETag 304 弱网同步、懒加载 jsQR、按单成本 CSV 导出与企微 30 分钟冷却催办。',
     ],
     highlights: [
-      '全部使用原生 node --test 构建 36 项测试套件（涵盖并发双花、综合 Fuzz 压测与真实车间场景），零外部依赖一条命令即启。',
+      '全部使用原生 node --test 构建 35 项测试套件（4.61s 全通过，涵盖并发双花、综合 Fuzz 压测与 14 类真实车间场景），零外部依赖一条命令即启。',
       '从一线员工实际吐槽出发持续打磨 17 个版本（标签复打、按入库重量定桶规格、超上限弹窗补原因），真正做到车间师傅戴手套也能 2 秒扫码上手。',
+    ],
+    productDecisions: [
+      '四角色职责解耦与极致减步：推翻早期每人填一堆复杂表单的设计，将复杂流转全部下沉到状态机——重构为主管只下单出码、调色工只管调色领料、仓管收口内部周转称重、领料工扫码直接领取。',
+      '防呆与容错并行：主动关闭 PC 端代发出库强制现场走门禁码保账实一致；面对持桶超上限不冷冰冰报 409 卡死工人，而是自动弹出快捷原因选项让一线 2 秒选完放行。',
     ],
     outcome:
       '在油漆车间生产环境稳定替代传统纸笔与手工表，实现每一桶原料/成品从入库、调色、领用到复秤退库的全程单事务可溯源与精确按单成本核算。',
     deliverables: [
       '零依赖 10 模块 v3 WMS 服务端与三端界面',
       '5 角色 RBAC 矩阵与 32 错误码闭环体系',
-      '36 项并发/Fuzz 单测与加密自动备份方案',
+      '35 项并发/Fuzz 单测与加密自动备份方案',
     ],
   },
   {
     id: 'p3',
     code: 'SYS-05',
-    title: '定制制造统一本体数据中台（Enterprise Ontology Hub）',
+    title: '跨 ERP/MES 全链路订单进度穿透看板与统一数据底座',
     subtitle: '394 张异构 ERP/MES 表治理 · 7 大标准制造实体 · 增量只读同步与穿透工作台',
     category: '业务系统与中台',
     featured: true,
@@ -1215,7 +1334,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p4',
     code: 'SYS-06',
-    title: '自动化测试与发布门禁中台（QA Gate Hub）',
+    title: '上线前自动防出错校验台（生产数据回归测试中台）',
     subtitle: '金样本数据工厂 + SQLite Run Diff 引擎 + 6 大门禁测试套件',
     category: '业务系统与中台',
     featured: false,
@@ -1247,39 +1366,43 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p6',
     code: 'SYS-07',
-    title: '纯本地加密通讯数据看板与离线语音转写工作台',
-    subtitle: '127.0.0.1 零外发 + SQLCipher 实时解密 + Swift 端侧 SpeechAnalyzer',
+    title: '本地客户沟通沉淀与 AI 需求无损转交工作台',
+    subtitle: '127.0.0.1 零外发 + 客户聊天/长语音/表格一键解析 + 无损投喂 AI 快速分析开发',
     category: '端侧与硬件监控',
     featured: false,
     year: '2026',
     role: '全栈与 macOS 原生桥接开发',
     summary:
-      '针对高频工作群聊检索与长语音复盘需求构建的端侧隐私工作台。坚持数据绝对不出本机，融合数据库实时解密、音视频底层转码及调用 Apple 端侧 AI 语音识别，提供极速本地检索与办公文件预览。',
+      '解决“客户与一线沟通细节散落聊天工具、手工转述给 AI 极易丢需求”的实战痛点：严格在 127.0.0.1 纯本地安全读取加密聊天记录、离线转写长语音并解析报价表格，将零散沟通上下文无损转化为结构化需求材料，直接交给 AI 快速分析与编码落地。',
     metrics: [
-      { label: '云端数据外发', value: '0 Bytes' },
-      { label: '语音识别引擎', value: '端侧离线 ASR' },
-      { label: '解码支持', value: 'SILK / HEVC / Office' },
+      { label: '云端隐私外发', value: '0 Bytes' },
+      { label: '语音转写方式', value: '端侧离线 ASR' },
+      { label: '核心业务价值', value: '沟通无损转 AI' },
     ],
-    stack: ['Python', 'SQLCipher', 'Swift (macOS)', 'SpeechAnalyzer', 'SILK/WAV', 'Local Web UI'],
+    stack: ['Python', 'SQLCipher', 'Swift (macOS)', 'SpeechAnalyzer', 'SILK/WAV', 'AI Context Export'],
     problem:
-      '日常业务沟通中的大量报价截图、表格附件与几十秒长语音散落在本地加密客户端库中，原生检索极其缓慢，而将内部对话与报价语音上传至公有云 AI 转写又存在严格的数据泄露风险。',
+      '与客户和一线员工的大量真实需求、临时改口、报价截图、Excel 附件与几十秒长语音都散落在聊天工具里：原生客户端检索极慢、人工听语音整理极易遗漏边界条件，而直接把客户语音上传第三方云端又存在严格泄密风险，导致交给 AI 辅助开发时上下文失真、反复返工。',
     architecture: [
-      '本地只读网关（127.0.0.1）：仅接受本机回环请求，结合 SQLCipher 只读快照挂载，绝不改动或锁死原客户端数据。',
-      '多媒体与文档底层流水线：实现 SILK 语音转 WAV、加密图元（wxgf/HEVC）转码，以及本地 Excel/Word/PDF 实时解析渲染。',
-      '原生 Swift CLI 端侧桥接（wx_speech.swift）：直接调用 macOS 系统级 `SpeechAnalyzer` 进行零联网高准确度语音转文字。',
+      '本地只读安全网关（127.0.0.1）：仅监听本机回环并结合 SQLCipher 只读快照挂载，绝不改动宿主数据，确保客户聊天记录零外发。',
+      '多模态沟通素材统一解析：实现 SILK 语音转 WAV、加密图元（wxgf/HEVC）转码，以及群内 Excel/Word/PDF 附件的即时解析预览。',
+      '原生 Swift 端侧离线转写（wx_speech.swift）：直接调用 macOS 系统级 SpeechAnalyzer 零联网转写客户长语音，并将口述内容即时纳入全文检索。',
+      'AI 需求无损转交工作台：按会话/关键词毫秒级拉出完整前因后果（文字 + 语音稿 + 表格明细），一键脱敏打包投喂给 AI 进行需求分析与快速开发。',
+    ],
+    productDecisions: [
+      '打通“现场沟通 → AI 开发”最后一公里：不只是做一个聊天记录查看器，而是围绕 FDE 高频收集一线需求的真实工作流，把散乱的口述语音和群文件变成 AI 能直接吃透的高保真需求文档。',
     ],
     highlights: [
-      '语音条播放与点击即转文字无缝联动，转写文本自动沉淀入本地检索视图，方便后续秒级搜出历史口头约定。',
-      '所有转码与解析产物按哈希缓存，高频回看零重复计算开销。',
+      '语音条播放、一键离线转文字与全文检索打通，几秒就能翻出几周前客户的口头约定与原表。',
+      '所有转码与解析产物按哈希缓存，高频回看零重复计算，全程 0 字节上传公有云。',
     ],
     outcome:
-      '实现完全离线的“消息 + 文件 + 语音内容”统一桌面检索体验，既保障核心业务隐私不出本机，又显著提升历史单据回溯效率。',
-    deliverables: ['本地解密与媒体转码服务', 'Swift 端侧离线 ASR CLI', '高密度本地工作台界面'],
+      '大幅缩短“客户提需求 → 整理上下文 → AI 辅助分析与快速开发”的转化周期，在严格守住企业沟通隐私的前提下显著降低需求漏项与返工率。',
+    deliverables: ['本地解密与媒体/表格解析服务', 'Swift 端侧离线 ASR 桥接', '客户沟通转 AI 上下文工作台'],
   },
   {
     id: 'p7',
     code: 'SYS-08',
-    title: '主机硬件功耗遥测看板 & 程序化像素交互实验',
+    title: '远程主机实时功耗电费监控台 & 零素材程序化交互实验',
     subtitle: 'PowerShell 实时功耗采集 + Godot 4.7 全程序化游戏 + Canvas 弹幕引擎',
     category: '端侧与硬件监控',
     featured: false,
@@ -1331,6 +1454,67 @@ export function matchProjectCategory(project: ProjectItem, selected: ProjectCate
   }
   return project.category === selected;
 }
+
+// ----------------------------------------------------------------------------
+// 5.5 一线调研、职责减法与产品落地取舍复盘（FDE 实战视角）
+// ----------------------------------------------------------------------------
+export const FIELD_DECISIONS: FieldDecisionItem[] = [
+  {
+    id: 'dec-paint-wms',
+    code: 'DEC-01',
+    projectId: 'p5',
+    projectCode: 'SYS-04',
+    domain: '车间减步重构 · 17 版迭代',
+    title: '职责解耦与极致减步：把复杂留给系统，把最短动作留给一线',
+    before:
+      '早期版本每个岗位都需手工填报复杂表单、选单选人并跨角色核对，车间戴手套与高节奏环境下操作步骤过多，一线抵触情绪重。',
+    afterSteps: [
+      { actor: '油漆主管', action: '只做「下单 + 生成/复打订单码」' },
+      { actor: '调色工', action: '只管「接单调色 + 领对应原料」' },
+      { actor: '仓管员', action: '收口「入库分桶 / 秤锁稳 / 内部运转」' },
+      { actor: '领料工', action: '「扫码自动绑单 → 直接领取 → 复秤退回」' },
+    ],
+    tradeoff:
+      '主动关闭 PC 代发出库强推门禁扫码以保账实一致；面对持桶超上限不冷冰冰报 409 卡死工人，改为弹窗一键选原因 2 秒放行。',
+    adoptionResult: '跨 5 角色零阻力替代纸笔台账，车间师傅戴手套也能 2 秒完成领退闭环。',
+  },
+  {
+    id: 'dec-vietnam-quote',
+    code: 'DEC-02',
+    projectId: 'p-quote',
+    projectCode: 'SYS-03',
+    domain: '跨国业务抽象 · 信任建设',
+    title: '海外核价双口径拆分：用「显式人机边界」赢得老报价员信任',
+    before:
+      '海外工厂长期手改巨型多币种 Excel，前端快报与后端开料口径打架；硬推“全自动黑盒”反而让资深报价员因不放心而不敢对外发价。',
+    afterSteps: [
+      { actor: '前端询价', action: '单柜定额快报（秒级出客户单价）' },
+      { actor: '后端接单', action: '整单 2D 排板 + 3D 装箱 CBM 细算' },
+      { actor: '异形长尾', action: '烤炉饰条/高柜显式标黄交人工复核' },
+    ],
+    tradeoff:
+      '不吹“100% 替代人工”，拿 12 份真实客户原表跑通 36 项逐格对账验证标准柜 ±0.02%~1% 精度，同时给异形柜留透明人工复核追踪。',
+    adoptionResult: '打消跨国业务团队疑虑，单份工程单核价与装柜估算从数小时压缩至分钟级。',
+  },
+  {
+    id: 'dec-im-adoption',
+    code: 'DEC-03',
+    projectId: 'p0',
+    projectCode: 'SYS-00',
+    domain: '零培训嵌入式交付 · 告警降噪',
+    title: '放弃造新后台：把 AI 查价与自动化直接嵌进一线日常群聊',
+    before:
+      '设计师、跟单员与审核员不愿记新账号、切新系统；传统脚本一异常就甩英文堆栈或高频误报，一线看不懂只能退回手工核对。',
+    afterSteps: [
+      { actor: '触发入口', action: '飞书/企微发文件或 @机器人即运行（0 培训）' },
+      { actor: '错误翻译', action: '屏蔽堆栈，直出「缺什么 / 为什么 / 怎么改」' },
+      { actor: '告警降噪', action: '非阻断差异归“不用管”，真错自动附原单 PDF' },
+    ],
+    tradeoff:
+      '克制“做炫酷独立门户”的工程展示欲，换取多部门自然采纳；后端额外投入三层护栏与向量库离线降级，确保报价零幻觉、不中断。',
+    adoptionResult: '一线无需培训即可在日常工作流中高频调用，审核误报打断与翻找原单耗时大幅下降。',
+  },
+];
 
 // ----------------------------------------------------------------------------
 // 6. 技术栈与能力矩阵（按真实工程域分组，杜绝伪百分比进度条）
@@ -1387,27 +1571,47 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 // ----------------------------------------------------------------------------
-// 7. 工程实践与交付里程碑（简历时间轴，脱敏表述）
+// 7. 工程实践与工作履历（按时间倒序）
 // ----------------------------------------------------------------------------
 export const EXPERIENCE_TIMELINE: TimelineItem[] = [
   {
-    period: '2026.07 — 至今',
-    title: 'AI 前沿部署工程师（FDE）& 全栈系统架构主责开发',
+    period: '2026.03 — 至今',
+    title: '重庆固豪木业 · AI 前沿部署工程师（FDE）& 全栈系统主责开发',
     scope: '国内外制造基地数字化与 AI 中枢（Agentic RAG / 越南海外核价装箱 / 油漆防呆 WMS / 分布式平台）',
     highlights: [
       '独立落地生产级企业 RAG 与制造本体 AI Agent（LangGraph 双图 + PyMilvus + PG Checkpoint + Ragas + 飞书/企微双通道），提纯 512 MB 手册为 3,896 条结构化 SKU 与 389 色卡，并通过三层护栏与降级链路保障核心查价零幻觉、不中断。',
-      '深入国内外生产一线解决真实痛点：独立交付「越南海外工厂智能报价、2D 排板与 5 策略 3D 装箱工作台」（218 KB 内核 + 自研 AABB 3D 透视渲染 + HTTP 409 乐观锁 + 47 项原表对账）以及迭代至 v3.17 的「油漆车间全链路扫码防呆 WMS」（0 npm 依赖 + 电子秤锁稳 + 5 角色 RBAC + 32 错误码解困闭环 + 36 项并发/Fuzz 测试）。',
+      '深入国内外生产一线解决真实痛点：独立交付「越南海外工厂智能报价、2D 排板与 5 策略 3D 装箱工作台」（218 KB 内核 + 自研 AABB 3D 透视渲染 + HTTP 409 乐观锁 + 47 项原表对账）以及迭代至 v3.17 的「油漆车间全链路扫码防呆 WMS」（0 npm 依赖 + 18,383 tx/s 强事务吞吐 + 电子秤锁稳 + 5 角色 RBAC + 32 错误码解困闭环 + 35 项并发/Fuzz 测试）。',
       '搭建 Temporal + 12+ Docker Worker 文档微服务平台与协议级 ERP/MES 自动录单及 PDF 反查引擎，将 11 MB 排产大表解析提速 192x（160.7s -> 0.84s），沉淀 389+ 单测、101 单历史金样本与 394 表 7 对象制造本体。',
+      '独立打造「本地客户沟通沉淀与 AI 需求无损转交工作台」（127.0.0.1 + Swift 端侧离线 ASR）、零外部依赖 QA Gate 发布门禁中台与跨主机硬件功耗监控系统。',
     ],
   },
   {
-    period: '2026.01 — 2026.06',
-    title: '全栈工具链、端侧隐私工作台与硬件遥测工程实践',
-    scope: '桌面本地工作台 / QA 发布门禁中台 / 硬件监控与图形交互系统',
+    period: '2025.12 — 2026.02',
+    title: '成都柯西姆科技有限公司 · 技术实习生（全栈与工程实践）',
+    scope: '业务系统开发与工程工具交付',
     highlights: [
-      '研发纯本地加密通讯检索工作台，整合 SQLCipher 只读解密、SILK/HEVC 多媒体转码及 Swift 原生 macOS 端侧离线语音识别（SpeechAnalyzer）。',
-      '独立构建零外部依赖 QA Gate 发布门禁中台（SHA-256 沙盒 + 10 类金样本 + 6 大验证套件），守护制造数据中台 ETL 与状态机回归安全。',
-      '开发跨主机硬件实时功耗（Wh/kWh）遥测看板，并完成全程序化 Godot Roguelike 与单文件 Canvas 引擎技术探索。',
+      '参与公司核心业务系统模块开发与前后端接口联调，遵循接口契约与工程规范完成阶段性迭代交付。',
     ],
+  },
+  {
+    period: '2025.09 — 2025.11',
+    title: '重庆伴岸信息技术有限责任公司 · 技术实习生（应用开发与项目实践）',
+    scope: '企业信息化系统研发与测试交付',
+    highlights: [
+      '参与企业信息化应用系统研发实践，负责业务需求梳理、功能模块实现与联调测试。',
+    ],
+  },
+];
+
+// ----------------------------------------------------------------------------
+// 8. 教育背景
+// ----------------------------------------------------------------------------
+export const EDUCATION: EducationItem[] = [
+  {
+    period: '2022.09 — 2026.06',
+    school: '重庆工程学院',
+    degree: '全日制本科（2026 届毕业生）',
+    major: '智能科学与技术',
+    note: '主修人工智能基础、数据结构与算法、操作系统、数据库原理与软件工程实践',
   },
 ];

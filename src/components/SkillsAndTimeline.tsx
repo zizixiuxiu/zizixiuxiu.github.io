@@ -1,40 +1,43 @@
-import { EXPERIENCE_TIMELINE, SKILL_GROUPS } from '../data/profile';
+import { EDUCATION, EXPERIENCE_TIMELINE, SKILL_GROUPS } from '../data/profile';
 
 export function SkillsAndTimeline() {
   return (
     <section
       id="resume"
-      className="no-print border-b py-14 sm:py-18"
-      style={{ borderColor: 'var(--border-hairline)' }}
+      className="no-print border-b py-16 sm:py-22"
+      style={{
+        backgroundColor: 'var(--bg-canvas)',
+        borderColor: 'var(--border-hairline)',
+      }}
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
         {/* Skills Matrix */}
-        <div>
+        <div data-reveal>
           <div
             className="font-mono text-xs uppercase tracking-widest"
             style={{ color: 'var(--accent)' }}
           >
-            04 / CAPABILITY MATRIX & EXPERIENCE
+            05 / CAPABILITY MATRIX & EXPERIENCE
           </div>
           <h2
-            className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"
+            className="mt-2.5 text-2xl font-medium tracking-[-0.025em] sm:text-[34px] sm:leading-[1.3]"
             style={{ color: 'var(--text-primary)' }}
           >
             技术栈能力矩阵与工程履历
           </h2>
           <p
-            className="mt-2 max-w-2xl text-sm leading-relaxed"
+            className="mt-2.5 max-w-2xl text-sm leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
             按真实生产场景与交付职责组织能力域，可直接作为面试技术深挖索引。
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" data-reveal>
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.id}
-              className="border p-5"
+              className="lp-card border p-5"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-hairline)',
@@ -90,7 +93,7 @@ export function SkillsAndTimeline() {
         </div>
 
         {/* Experience Timeline */}
-        <div className="mt-12">
+        <div className="mt-12" data-reveal>
           <h3
             className="font-mono text-xs uppercase tracking-widest"
             style={{ color: 'var(--text-muted)' }}
@@ -99,7 +102,7 @@ export function SkillsAndTimeline() {
           </h3>
 
           <div
-            className="mt-4 border"
+            className="mt-4 overflow-hidden rounded-[5px] border"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-hairline)',
@@ -151,6 +154,71 @@ export function SkillsAndTimeline() {
                       </li>
                     ))}
                   </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Education Background */}
+        <div className="mt-10" data-reveal>
+          <h3
+            className="font-mono text-xs uppercase tracking-widest"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            EDUCATION_BACKGROUND
+          </h3>
+
+          <div
+            className="mt-4 overflow-hidden rounded-[5px] border"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-hairline)',
+            }}
+          >
+            {EDUCATION.map((edu) => (
+              <div
+                key={edu.school + edu.period}
+                className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-12"
+              >
+                <div className="lg:col-span-3">
+                  <div
+                    className="font-mono text-xs font-semibold tabular-nums"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {edu.period}
+                  </div>
+                  <div
+                    className="mt-1 text-xs"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {edu.degree}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-9">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <h4
+                      className="text-base font-semibold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {edu.school}
+                    </h4>
+                    <span
+                      className="font-mono text-xs"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {edu.major}
+                    </span>
+                  </div>
+                  {edu.note && (
+                    <p
+                      className="mt-1.5 text-sm leading-relaxed"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {edu.note}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
