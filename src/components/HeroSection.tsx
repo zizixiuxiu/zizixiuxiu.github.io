@@ -210,7 +210,7 @@ export function HeroSection({ onPrintResume }: HeroSectionProps) {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="lp-btn-ghost inline-flex h-8 items-center gap-1.5 border px-3 font-mono text-xs"
                 style={{
                   backgroundColor: 'var(--bg-surface)',

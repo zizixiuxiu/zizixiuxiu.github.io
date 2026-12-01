@@ -175,7 +175,7 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
           <a
             href={PROFILE.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
             style={{
               backgroundColor: 'var(--bg-canvas)',
