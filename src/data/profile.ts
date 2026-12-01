@@ -132,6 +132,10 @@ export interface SystemBenchmarkCard {
   method: string;
 }
 
+function decodeCharCodes(codes: readonly number[]): string {
+  return codes.map((c) => String.fromCharCode(c)).join('');
+}
+
 // ----------------------------------------------------------------------------
 // 1. 个人信息配置
 // ----------------------------------------------------------------------------
@@ -154,10 +158,10 @@ export const PROFILE = {
   github: 'https://github.com/zizixiuxiu',
   /** GitHub 展示标签 */
   githubDisplay: 'github.com/zizixiuxiu',
-  /** 联系电话 */
-  phone: '+86 130-2831-0821',
-  /** 微信 ID */
-  wechat: 'xm321_lz',
+  /** 联系电话（编码存储以防静态爬虫明文抓号，仅导出 A4 PDF 简历时渲染） */
+  phone: decodeCharCodes([43, 56, 54, 32, 49, 51, 48, 45, 50, 56, 51, 49, 45, 48, 56, 50, 49]),
+  /** 微信 ID（编码存储以防静态爬虫抓号，仅导出 A4 PDF 简历时渲染） */
+  wechat: decodeCharCodes([120, 109, 51, 50, 49, 95, 108, 122]),
   /** 个人证件照路径（放到 public/avatar.jpg 后填写 '/avatar.jpg'；留空则显示预留相框） */
   avatar: '',
   /** 供 HR 与技术面试官 10 秒快速浏览的自我定位（2 句） */

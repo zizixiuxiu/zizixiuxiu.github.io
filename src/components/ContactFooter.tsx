@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Copy, FileDown, Github, Mail, MessageSquare, Phone } from 'lucide-react';
+import { ArrowRight, Check, Copy, FileDown, Github, Mail } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 interface ContactFooterProps {
@@ -77,8 +77,8 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
           </div>
         </div>
 
-        {/* Contact Ledger Row */}
-        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {/* Contact Ledger Row (anti-scraper: email + GitHub only on public web) */}
+        <div className="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2" data-reveal>
           <button
             type="button"
             onClick={() => handleCopy('email', PROFILE.email)}
@@ -104,68 +104,6 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
               </div>
             </div>
             {copiedKey === 'email' ? (
-              <Check className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--status-ok)' }} />
-            ) : (
-              <Copy className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleCopy('wechat', PROFILE.wechat)}
-            className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
-            style={{
-              backgroundColor: 'var(--bg-canvas)',
-              borderColor: 'var(--border-hairline)',
-            }}
-          >
-            <div className="min-w-0">
-              <div
-                className="flex items-center gap-1.5 font-mono text-[11px]"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <MessageSquare className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>WECHAT</span>
-              </div>
-              <div
-                className="mt-1 truncate font-mono text-xs"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {PROFILE.wechat}
-              </div>
-            </div>
-            {copiedKey === 'wechat' ? (
-              <Check className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--status-ok)' }} />
-            ) : (
-              <Copy className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleCopy('phone', PROFILE.phone)}
-            className="lp-card flex items-center justify-between border px-4 py-3.5 text-left"
-            style={{
-              backgroundColor: 'var(--bg-canvas)',
-              borderColor: 'var(--border-hairline)',
-            }}
-          >
-            <div className="min-w-0">
-              <div
-                className="flex items-center gap-1.5 font-mono text-[11px]"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <Phone className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>PHONE</span>
-              </div>
-              <div
-                className="mt-1 truncate font-mono text-xs tabular-nums"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {PROFILE.phone}
-              </div>
-            </div>
-            {copiedKey === 'phone' ? (
               <Check className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--status-ok)' }} />
             ) : (
               <Copy className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
@@ -199,6 +137,14 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
             </div>
           </a>
         </div>
+
+        <p
+          className="mt-4 text-center text-xs"
+          style={{ color: 'var(--text-muted)' }}
+          data-reveal
+        >
+          为防公网爬虫采集，网页端仅公开邮箱与 GitHub；完整手机号与微信号仅在导出 A4 简历 PDF 时展示。
+        </p>
 
         <div
           className="mt-10 flex flex-col justify-between gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center"
