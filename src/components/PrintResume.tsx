@@ -21,7 +21,7 @@ function stripSysPrefix(title: string): string {
 
 function PrintSectionHeading({ title }: { title: string }) {
   return (
-    <h2 className="mb-2 border-b border-slate-300 border-l-[3px] border-l-[#165dff] pl-2 pb-0.5 text-[11pt] font-bold tracking-wide text-slate-900">
+    <h2 className="print-heading mb-1.5 border-b border-slate-300 border-l-[3px] border-l-[#165dff] pl-2 pb-0.5 text-[10.8pt] font-bold tracking-wide text-slate-900">
       {title}
     </h2>
   );
@@ -35,21 +35,21 @@ export function PrintResume() {
   const primaryEdu = EDUCATION[0];
 
   return (
-    <div className="print-only mx-auto max-w-[794px] bg-white text-slate-900 font-sans">
+    <div className="print-only w-full bg-white text-slate-900 font-sans">
       {/* Header: Complete Personal Info, Target Role & 1-Inch Photo Slot */}
-      <header className="print-avoid-break flex items-center justify-between gap-4 border-b-2 border-slate-900 pb-2.5 mb-3">
+      <header className="print-avoid-break flex items-center justify-between gap-4 border-b-2 border-slate-900 pb-2.5 mb-2.5">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <h1 className="text-[21pt] font-bold tracking-tight text-slate-900 leading-none">
+            <h1 className="text-[20pt] font-bold tracking-tight text-slate-900 leading-none">
               {PROFILE.name}
             </h1>
-            <p className="text-[10pt] font-semibold text-[#165dff]">
+            <p className="text-[9.8pt] font-semibold text-[#165dff]">
               求职意向：AI Agent 工程 / FDE 前沿部署 / 全栈系统工程师
             </p>
           </div>
 
-          <div className="mt-2 grid grid-cols-1 gap-y-0.5 text-[8.8pt] text-slate-700">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+          <div className="mt-2 grid grid-cols-1 gap-y-0.5 text-[8.6pt] text-slate-700">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
               <span>
                 <strong className="font-semibold text-slate-900">现居：</strong>
                 {PROFILE.location}
@@ -65,7 +65,7 @@ export function PrintResume() {
                 {primaryEdu.school} · {primaryEdu.major}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[8.4pt]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
               <span>
                 <strong className="font-sans font-semibold text-slate-900">手机：</strong>
                 {PROFILE.phone}
@@ -80,10 +80,16 @@ export function PrintResume() {
                 <strong className="font-sans font-semibold text-slate-900">微信：</strong>
                 {PROFILE.wechat}
               </span>
-              <span className="text-slate-300">|</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
               <span>
                 <strong className="font-sans font-semibold text-slate-900">GitHub：</strong>
                 {PROFILE.githubDisplay}
+              </span>
+              <span className="text-slate-300">|</span>
+              <span>
+                <strong className="font-sans font-semibold text-slate-900">作品集：</strong>
+                zizixiuxiu.github.io
               </span>
             </div>
           </div>
@@ -174,30 +180,30 @@ export function PrintResume() {
       {/* Core Projects */}
       <section className="mb-2.5">
         <PrintSectionHeading title="核心项目经历" />
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {topProjects.map((project) => (
             <div key={project.id} className="print-avoid-break">
               <div className="flex items-baseline justify-between gap-3">
-                <div className="text-[9.4pt] font-bold text-slate-900">
+                <div className="text-[9.2pt] font-bold text-slate-900">
                   {stripSysPrefix(project.title)}
                 </div>
-                <span className="shrink-0 text-[8.2pt] font-medium text-slate-600">
+                <span className="shrink-0 text-[8pt] font-medium text-slate-600">
                   {project.role}
                 </span>
               </div>
 
-              <div className="mt-0.5 font-mono text-[7.9pt] font-semibold text-[#165dff]">
+              <div className="mt-0.5 font-mono text-[7.8pt] font-semibold text-[#165dff]">
                 {project.metrics
                   .slice(0, 2)
                   .map((m) => `${m.label}: ${m.value}`)
                   .join(' · ')}
               </div>
 
-              <div className="mt-0.5 font-mono text-[7.9pt] text-slate-600">
+              <div className="mt-0.5 font-mono text-[7.8pt] text-slate-600">
                 技术栈：{project.stack.slice(0, 6).join(' / ')}
               </div>
 
-              <ul className="mt-0.5 space-y-0.5 pl-4 text-[8.6pt] text-slate-800 list-disc leading-snug">
+              <ul className="mt-0.5 space-y-0.5 pl-4 text-[8.4pt] text-slate-800 list-disc leading-snug">
                 <li>
                   <span className="font-semibold text-slate-900">核心方案：</span>
                   {project.summary}
