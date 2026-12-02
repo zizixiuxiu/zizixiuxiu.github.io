@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import {
   CATEGORY_LIST,
   PROJECTS,
@@ -94,13 +94,13 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
             return (
               <article
                 key={project.id}
-                className={isWide ? 'lg:col-span-3' : 'lg:col-span-2'}
+                className={`flex flex-col ${isWide ? 'lg:col-span-3' : 'lg:col-span-2'}`}
               >
                 <button
                   type="button"
                   data-project-card={project.id}
                   onClick={() => onSelectProject(project)}
-                  className="lp-card group flex h-full w-full flex-col justify-between border p-5 text-left"
+                  className="lp-card group flex flex-1 w-full flex-col justify-between border p-5 text-left"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--border-hairline)',
@@ -122,6 +122,18 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
                         </span>
                       </div>
                       <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                        {project.repoUrl && (
+                          <span
+                            className="border px-1.5 py-0.5 text-[10px]"
+                            style={{
+                              backgroundColor: 'var(--status-ok-bg)',
+                              borderColor: 'var(--status-ok)',
+                              color: 'var(--status-ok)',
+                            }}
+                          >
+                            已开源
+                          </span>
+                        )}
                         {hasProjectPrototype(project.id) && (
                           <span
                             className="border px-1.5 py-0.5 text-[10px]"
@@ -217,6 +229,33 @@ export function ProjectBento({ onSelectProject }: ProjectBentoProps) {
                     </span>
                   </div>
                 </button>
+                {project.repoUrl && (
+                  <div
+                    className="flex items-center justify-between border-x border-b px-5 py-2"
+                    style={{
+                      backgroundColor: 'var(--bg-canvas)',
+                      borderColor: 'var(--border-hairline)',
+                    }}
+                  >
+                    <span
+                      className="font-mono text-[11px]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {project.repoUrl.replace('https://github.com/', '')}
+                    </span>
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium transition-opacity hover:opacity-80"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      <Github className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>GitHub 开源仓库</span>
+                      <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+                    </a>
+                  </div>
+                )}
               </article>
             );
           })}

@@ -66,6 +66,7 @@ export interface ProjectItem {
   highlights: string[];
   outcome: string;
   deliverables: string[];
+  repoUrl?: string;
 }
 
 export interface FieldDecisionItem {
@@ -1254,6 +1255,7 @@ export const PROJECTS: ProjectItem[] = [
       '5 策略 3D 平板装箱优化器与透视渲染台',
       '双后端持久化 / 409 锁与 47 项对账回归测试集',
     ],
+    repoUrl: 'https://github.com/zizixiuxiu/smart-quote-3d-packing',
   },
   {
     id: 'p5',
@@ -1302,6 +1304,7 @@ export const PROJECTS: ProjectItem[] = [
       '5 角色 RBAC 矩阵与 32 错误码闭环体系',
       '35 项并发/Fuzz 单测与加密自动备份方案',
     ],
+    repoUrl: 'https://github.com/zizixiuxiu/zero-dep-workshop-wms',
   },
   {
     id: 'p3',
@@ -1402,6 +1405,7 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       '大幅缩短“客户提需求 → 整理上下文 → AI 辅助分析与快速开发”的转化周期，在严格守住企业沟通隐私的前提下显著降低需求漏项与返工率。',
     deliverables: ['本地解密与媒体/表格解析服务', 'Swift 端侧离线 ASR 桥接', '客户沟通转 AI 上下文工作台'],
+    repoUrl: 'https://github.com/zizixiuxiu/local-context-ai-handoff',
   },
   {
     id: 'p7',
@@ -1434,6 +1438,7 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       '既解决了实际工作站的功耗与热稳定性可观测性难题，也完整沉淀了一套纯代码生成视觉与交互系统的工程范式。',
     deliverables: ['远程功耗监控看板', 'Godot 4.7 全程序化 Roguelike', '单文件 Canvas 射击引擎'],
+    repoUrl: 'https://github.com/zizixiuxiu/remote-pc-power-monitor',
   },
 ];
 

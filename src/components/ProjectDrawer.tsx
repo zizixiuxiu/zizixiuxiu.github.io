@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Compass, Layers, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Compass, Github, Layers, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/profile';
 import { ProjectArchitectureDiagram } from './ProjectDiagrams';
 import { ProjectPrototypePreview, hasProjectPrototype } from './ProjectPrototypes';
@@ -86,19 +86,38 @@ export function ProjectDrawer({
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center border transition-colors"
-              style={{
-                backgroundColor: 'var(--bg-canvas)',
-                borderColor: 'var(--border-hairline)',
-                color: 'var(--text-primary)',
-              }}
-              aria-label="关闭项目详情"
-            >
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 border px-3 font-mono text-xs font-medium transition-colors"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--accent)',
+                    color: 'var(--accent)',
+                  }}
+                >
+                  <Github className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span>查看源码</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center border transition-colors"
+                style={{
+                  backgroundColor: 'var(--bg-canvas)',
+                  borderColor: 'var(--border-hairline)',
+                  color: 'var(--text-primary)',
+                }}
+                aria-label="关闭项目详情"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
           </header>
 
           {/* Scrollable Body */}
