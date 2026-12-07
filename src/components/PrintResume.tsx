@@ -65,33 +65,62 @@ export function PrintResume() {
                 {primaryEdu.school} · {primaryEdu.major}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
-              <span>
-                <strong className="font-sans font-semibold text-slate-900">手机：</strong>
-                {PROFILE.phone}
-              </span>
-              <span className="text-slate-300">|</span>
-              <span>
-                <strong className="font-sans font-semibold text-slate-900">邮箱：</strong>
-                {PROFILE.email}
-              </span>
-              <span className="text-slate-300">|</span>
-              <span>
-                <strong className="font-sans font-semibold text-slate-900">微信：</strong>
-                {PROFILE.wechat}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
-              <span>
-                <strong className="font-sans font-semibold text-slate-900">GitHub：</strong>
-                {PROFILE.githubDisplay}
-              </span>
-              <span className="text-slate-300">|</span>
-              <span>
-                <strong className="font-sans font-semibold text-slate-900">作品集：</strong>
-                zizixiuxiu.github.io
-              </span>
-            </div>
+            {PROFILE.phone || PROFILE.wechat ? (
+              <>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
+                  {PROFILE.phone ? (
+                    <>
+                      <span>
+                        <strong className="font-sans font-semibold text-slate-900">手机：</strong>
+                        {PROFILE.phone}
+                      </span>
+                      <span className="text-slate-300">|</span>
+                    </>
+                  ) : null}
+                  <span>
+                    <strong className="font-sans font-semibold text-slate-900">邮箱：</strong>
+                    {PROFILE.email}
+                  </span>
+                  {PROFILE.wechat ? (
+                    <>
+                      <span className="text-slate-300">|</span>
+                      <span>
+                        <strong className="font-sans font-semibold text-slate-900">微信：</strong>
+                        {PROFILE.wechat}
+                      </span>
+                    </>
+                  ) : null}
+                </div>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
+                  <span>
+                    <strong className="font-sans font-semibold text-slate-900">GitHub：</strong>
+                    {PROFILE.githubDisplay}
+                  </span>
+                  <span className="text-slate-300">|</span>
+                  <span>
+                    <strong className="font-sans font-semibold text-slate-900">作品集：</strong>
+                    zizixiuxiu.github.io
+                  </span>
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[8.2pt]">
+                <span>
+                  <strong className="font-sans font-semibold text-slate-900">邮箱：</strong>
+                  {PROFILE.email}
+                </span>
+                <span className="text-slate-300">|</span>
+                <span>
+                  <strong className="font-sans font-semibold text-slate-900">GitHub：</strong>
+                  {PROFILE.githubDisplay}
+                </span>
+                <span className="text-slate-300">|</span>
+                <span>
+                  <strong className="font-sans font-semibold text-slate-900">作品集：</strong>
+                  zizixiuxiu.github.io
+                </span>
+              </div>
+            )}
           </div>
         </div>
 

@@ -143,7 +143,7 @@ export function ContactFooter({ onPrintResume }: ContactFooterProps) {
           style={{ color: 'var(--text-muted)' }}
           data-reveal
         >
-          为防公网爬虫采集，网页端仅公开邮箱与 GitHub；完整手机号与微信号仅在导出 A4 简历 PDF 时展示。
+          为保护个人隐私，公开站仅展示邮箱与 GitHub；如需电话或微信沟通，请先邮件联系。
         </p>
 
         <div
