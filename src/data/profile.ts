@@ -1401,7 +1401,6 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       '大幅缩短“客户提需求 → 整理上下文 → AI 辅助分析与快速开发”的转化周期，在严格守住企业沟通隐私的前提下显著降低需求漏项与返工率。',
     deliverables: ['本地解密与媒体/表格解析服务', 'Swift 端侧离线 ASR 桥接', '客户沟通转 AI 上下文工作台'],
-    repoUrl: 'https://github.com/zizixiuxiu/local-context-ai-handoff',
   },
   {
     id: 'p7',
