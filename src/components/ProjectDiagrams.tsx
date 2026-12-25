@@ -597,7 +597,7 @@ export function ProjectArchitectureDiagram({ projectId }: { projectId: string })
     case 'p2': {
       // SYS-02: ERP/MES Protocol Booking & PDF Audit
       const zones: DiagramZoneDef[] = [
-        { x: 10, y: 8, w: 660, h: 244, label: 'PROTOCOL-LEVEL ERP/MES CLOSED-LOOP (LINUX feishu-bot ↔ WIN-LIANSI)', tone: 'accent' },
+        { x: 10, y: 8, w: 660, h: 244, label: 'PROTOCOL-LEVEL ERP/MES CLOSED-LOOP (LINUX WORKER ↔ WINDOWS COM HOST)', tone: 'accent' },
       ];
       const nodes: DiagramNodeDef[] = [
         { id: 'e1', x: 24, y: 38, w: 142, h: 66, tag: 'RUST 192x', title: 'calamine 解析', sub: '160.7s → 0.84s', tone: 'ok' },
@@ -605,7 +605,7 @@ export function ProjectArchitectureDiagram({ projectId }: { projectId: string })
         { id: 'e3', x: 372, y: 38, w: 136, h: 66, tag: 'HTTP ACTOR', title: '协议级自动录单', sub: '单写锁 + 幂等重试', tone: 'accent' },
         { id: 'e4', x: 536, y: 38, w: 120, h: 66, tag: 'RO SQL', title: 'SQL 双向对账', sub: 'BOM + 85 号段' },
         { id: 'e5', x: 24, y: 152, w: 204, h: 68, tag: 'PDF GEOMETRY AUDIT', title: 'PDF 跨行尺寸防呆反查', sub: '196单测 · 101历史金样本0误报', tone: 'warn' },
-        { id: 'e6', x: 264, y: 152, w: 196, h: 68, tag: 'DUAL-HOST SYNC', title: 'WIN-LIANSI 动作回执', sub: 'OrderStatus>=120 硬拦截' },
+        { id: 'e6', x: 264, y: 152, w: 196, h: 68, tag: 'DUAL-HOST SYNC', title: 'Windows 宿主动作回执', sub: 'OrderStatus>=120 硬拦截' },
         { id: 'e7', x: 494, y: 152, w: 162, h: 68, tag: 'DELIVERY', title: '原单附件中文告警', sub: 'PDF+XLS 自动打包', tone: 'ok' },
       ];
       const edges: DiagramEdgeDef[] = [
@@ -667,8 +667,8 @@ export function ProjectArchitectureDiagram({ projectId }: { projectId: string })
         { x: 476, y: 8, w: 194, h: 282, label: 'AI API & LEDGER UI', tone: 'ok' },
       ];
       const nodes: DiagramNodeDef[] = [
-        { id: 's1', x: 22, y: 36, w: 172, h: 66, tag: 'SQL SERVER', title: 'EBAP2021 ERP', sub: '98 张非空业务表' },
-        { id: 's2', x: 22, y: 122, w: 172, h: 66, tag: 'SQL SERVER', title: 'IMES_SJ 联思 MES', sub: '296 张生产与账套表' },
+        { id: 's1', x: 22, y: 36, w: 172, h: 66, tag: 'SQL SERVER', title: '生产 ERP 主库', sub: '98 张非空业务表' },
+        { id: 's2', x: 22, y: 122, w: 172, h: 66, tag: 'SQL SERVER', title: '车间 MES 生产库', sub: '296 张生产与账套表' },
         { id: 's3', x: 22, y: 208, w: 172, h: 66, tag: 'ARCHIVES', title: 'iShare + 报价归档', sub: 'JSON / SQLite 快照' },
         { id: 'o1', x: 236, y: 36, w: 210, h: 66, tag: 'CORE OBJECTS 1..3', title: '经销商 ↔ 合同主单 ↔ 车间单', sub: 'canonical_oid 主键对齐', tone: 'accent' },
         { id: 'o2', x: 236, y: 122, w: 210, h: 66, tag: 'CORE OBJECTS 4..5', title: '物料 SKU ↔ 工序扫码', sub: 'BOM 展开与隐藏码解码', tone: 'accent' },

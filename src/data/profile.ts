@@ -67,6 +67,7 @@ export interface ProjectItem {
   outcome: string;
   deliverables: string[];
   repoUrl?: string;
+  companionRepos?: { label: string; url: string }[];
 }
 
 export interface FieldDecisionItem {
@@ -201,9 +202,9 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   },
   {
     id: 'tests',
-    value: '471+',
+    value: '512+',
     label: '全栈自动化单测与回归基线',
-    detail: '196 PDF 反查 + 193 ERP 预检 + 47 越南核价对账 + 35 WMS 并发/Fuzz（另含 101 单金样本）',
+    detail: '196 PDF 反查 + 193 ERP 预检 + 47 海外核价 + 35 WMS 并发/Fuzz + 41 黄金回归（16 仓 38/38 门禁通过）',
   },
 ];
 
@@ -1065,11 +1066,11 @@ export const VERIFICATION_COVERAGE: CoverageItem[] = [
   },
   {
     id: 'qa-suites',
-    module: '数据中台 QA Gate 门禁套件（SYS-06）',
-    count: 6,
-    unit: '大套件',
-    target: 6,
-    note: '结构完整性 · 本体状态机 · 金样本回放 · 沙盒 API · ETL 保留 · 只读探活',
+    module: '多仓统一门禁与离线黄金回归（SYS-06）',
+    count: 38,
+    unit: '项门禁',
+    target: 38,
+    note: '覆盖 16 仓并行/串行隔离门禁（38/38 PASS）与 41 例离线黄金回归（agent-eval-kit v2.0.0）',
   },
 ];
 
@@ -1126,6 +1127,13 @@ export const PROJECTS: ProjectItem[] = [
       'LangGraph 双图 Agentic RAG 服务端',
       '512 MB 工业手册提纯与色卡索引管线',
       '飞书/企微多轮对话网关与 Ragas 评测方案',
+    ],
+    repoUrl: 'https://github.com/zizixiuxiu/im-agent-gateway',
+    companionRepos: [
+      {
+        label: 'agentic-rag-eval-starter',
+        url: 'https://github.com/zizixiuxiu/agentic-rag-eval-starter',
+      },
     ],
   },
   {
@@ -1301,6 +1309,12 @@ export const PROJECTS: ProjectItem[] = [
       '35 项并发/Fuzz 单测与加密自动备份方案',
     ],
     repoUrl: 'https://github.com/zizixiuxiu/zero-dep-workshop-wms',
+    companionRepos: [
+      {
+        label: 'fde-delivery-playbook',
+        url: 'https://github.com/zizixiuxiu/fde-delivery-playbook',
+      },
+    ],
   },
   {
     id: 'p3',
@@ -1333,38 +1347,58 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       '实现跨 ERP/MES 单据全生命周期一屏穿透追踪，并为企业级 AI Agent 提供了零幻觉的确定性业务语义层。',
     deliverables: ['统一制造本体规格与解码引擎', '多源增量同步服务 (data-hub)', '高密度穿透数据工作台'],
+    repoUrl: 'https://github.com/zizixiuxiu/ontosql-harness',
   },
   {
     id: 'p4',
     code: 'SYS-06',
-    title: '上线前自动防出错校验台（生产数据回归测试中台）',
-    subtitle: '金样本数据工厂 + SQLite Run Diff 引擎 + 6 大门禁测试套件',
+    title: '多仓统一回归门禁、影子重构与 AI Agent 评测中台（v2.0）',
+    subtitle: '16 仓 38/38 门禁 · 41 例离线黄金回归 · 10 服务影子重构切换 · agent-eval-kit v2.0.0',
     category: '业务系统与中台',
     featured: false,
     year: '2026',
-    role: '独立设计与开发',
+    role: '独立设计与开源发布',
     summary:
-      '专为制造中台与数据链路设计的轻量级自动化测试与发布门禁控制台。零外部依赖 HTTP 服务直连 SQLite 测试库，通过 SHA-256 沙盒保护与金样本回放拦截破坏性变更。',
+      '融合制造数据中台 QA Gate（SHA-256 沙盒与金样本回放）与统一多仓工程门禁底座：支撑 16 个仓库 38/38 项门禁并行/串行隔离执行与 41 例离线黄金回归，驱动 10 项线上核心服务完成行为等价影子重构与零故障切换，并将通用能力脱敏开源为 agent-eval-kit v2.0.0（Python 3.11/3.12 CI 绿灯，93% 覆盖率）。',
     metrics: [
-      { label: '金样本业务规则', value: '10 类不变量' },
-      { label: '门禁核心套件', value: '6 大自动化套件' },
-      { label: '外部运行依赖', value: '0 第三方库' },
+      { label: '统一门禁 / 黄金回归', value: '38/38 · 41 例' },
+      { label: '影子重构上线服务', value: '10 / 10 零故障' },
+      { label: '开源单测覆盖率', value: '93% (Py 3.11/3.12)' },
     ],
-    stack: ['Python', 'SQLite', 'Zero-Dep HTTP', 'SHA-256 Guard', 'Swiss QA UI'],
+    stack: [
+      'Python 3.11+',
+      'agent-eval-kit v2.0',
+      'Process-Group Isolation',
+      'Shadow HTTP Diff',
+      'Zero-Comment Gate',
+      'SQLite / SHA-256',
+    ],
     problem:
-      '数据清洗规则与业务状态机一旦修改，极易悄然破坏历史订单的齐套率或金额口径；传统重型 CI 平台难以直接对本地异构库与 ETL 产物执行高频、细粒度业务不变量回归。',
+      '跨多服务（Python/JS/容器）演进与 AI 辅助重构中，脚本修改极易引入行为漂移、超时子进程泄漏、注释文档腐化或静默破坏历史订单齐套口径；同时 Prompt 与模型迭代缺乏零成本可复现的回归门禁。',
     architecture: [
-      '金样本数据工厂：从真实脱敏业务库自动抽取 10 类代表性边界订单，固化期望状态机与数值不变量。',
-      '沙盒隔离执行器：自动将源库按 SHA-256 指纹锁死为只读镜像并在临时沙盒跑全链路 API 读写与 ETL 重建测试。',
-      'Run Diff 对比与前端门禁台：持久化每次测试运行记录至 SQLite，前端实时展示套件通过率、历史 Diff 与阻断裁决。',
+      '多仓门禁执行器（aekit gates）：支持 YAML/JSON 清单与并行/exclusive 串行隔离；以 start_new_session=True 启动并在超时时发送 SIGKILL 清理整个进程组，杜绝后台孙进程泄漏。',
+      '纯 Python 零注释门禁（aekit lint-comments）：基于 tokenize + ast.get_docstring 审查 Python，内置 JS/MJS 词法状态机（处理字符串、嵌套模板字符串 ${...}、正则与除法区分、shebang 控制）。',
+      '影子 HTTP 等价对比与防注入审计台账（aekit shadow-diff / aekit trail）：支持任意层级忽略易变键对比生产/影子响应；TSV 追加台账清洗控制字符并对 = + - @ 前缀转义防公式注入。',
+      'AI Agent 确定性回归与 VCR 回放（agent-eval-kit v2.0.0）：8 项确定性评分器（含强制 math.isfinite 防 NaN/Inf 绕过的 numeric_close）、SHA-256 Cassette 回放及 KV Prefix 上下文静态审计。',
     ],
     highlights: [
-      '严格校验 ETL 重建后“人工编辑保留”与“Excel 导出双向一致性”，防止重跑脚本覆盖人工修订。',
-      '集成生产环境只读非阻断探活面板，实现本地门禁与线上健康状态统一监控。',
+      '驱动 10 项生产服务完成影子隔离重构、独立对抗审查与零故障分批切换，配合 120 份 Nginx/systemd 配置零漂移校验。',
+      '脱敏开源为 MIT 许可的 agent-eval-kit v2.0.0，通过 ruff、mypy --strict（13 模块）、pytest（93% 覆盖率）及 GitHub Actions 双版本 CI。',
     ],
     outcome:
-      '为制造数据中台与自动化脚本提供类似 CI/CD Gate 的强保障，上线前一键跑通全部关键不变量验证。',
-    deliverables: ['QA Gate Runner & CLI', '6 大验证套件插件体系', '单页高密度门禁 Web 控制台'],
+      '统一收口 AI Agent Prompt 回归与传统多仓工程质量门禁，上线前一键验证全部关键不变量并保留不可篡改回滚证据。',
+    deliverables: [
+      '多仓门禁执行器与 41 例离线黄金回归套件',
+      '10 服务行为等价影子重构与回滚基线',
+      '开源 CLI 工具包 agent-eval-kit v2.0.0',
+    ],
+    repoUrl: 'https://github.com/zizixiuxiu/agent-eval-kit',
+    companionRepos: [
+      {
+        label: 'fde-delivery-playbook',
+        url: 'https://github.com/zizixiuxiu/fde-delivery-playbook',
+      },
+    ],
   },
   {
     id: 'p6',
@@ -1451,7 +1485,7 @@ export const CATEGORY_LIST: ProjectCategory[] = [
 export function matchProjectCategory(project: ProjectItem, selected: ProjectCategory): boolean {
   if (selected === '全部') return true;
   if (selected === 'AI Agent 与 RAG') {
-    return project.id === 'p0' || project.id === 'p1' || project.id === 'p3';
+    return project.id === 'p0' || project.id === 'p1' || project.id === 'p3' || project.id === 'p4';
   }
   if (selected === '创意与前端实验') {
     return project.id === 'p-quote' || project.id === 'p5' || project.id === 'p7';
@@ -1532,7 +1566,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { name: 'LangGraph / OpenAI Agents / MCP', usage: '双图入库与查询编排、AsyncPostgresSaver 会话与工具协议接入' },
       { name: 'PyMilvus / HyDE / RRF / Rerank', usage: '三路并行召回、表格自然语言化切分与向量降级兜底' },
-      { name: 'Ragas / 三层领域护栏', usage: '召回与忠实度评测闭环、意图早退与防数值幻觉校验' },
+      { name: 'Ragas / 三层领域护栏 / agent-eval-kit v2.0', usage: 'VCR Cassette 回放、KV Prefix 审计、8 项确定性评分器（含防 NaN/Inf）与防幻觉校验' },
       { name: '企业制造本体建模（Ontology）', usage: '统一抽象 394 张异构 ERP/MES 表为 7 大标准推理实体' },
     ],
   },
@@ -1567,7 +1601,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     summary: '注重确定性与可验证性，具备生产服务器独立运维、安全收敛与秒级回滚实战能力。',
     items: [
       { name: 'python-calamine / MinerU / pdftotext', usage: 'Rust 引擎 192x 大表提速（160.7s -> 0.84s）与跨行 PDF 审计' },
-      { name: '金样本门禁与自动化测试', usage: '389+ 单测 + 101 单回归基线 + SHA-256 沙盒 QA Gate' },
+      { name: '金样本门禁、影子重构与零漂移治理', usage: '16 仓进程组隔离门禁（38/38）、41 例黄金回归、Shadow HTTP Diff 与 120 份配置零漂移' },
       { name: 'Linux / systemd / Git 裸库回滚', usage: '22 项定时巡检、每日自动快照、OnFailure 飞书告警与秒级回滚' },
       { name: '内网安全与跨 OS 交付', usage: 'Tailscale 用户态接入、Samba/回环端口收敛与双机闭环' },
     ],
@@ -1586,7 +1620,7 @@ export const EXPERIENCE_TIMELINE: TimelineItem[] = [
       '独立落地生产级企业 RAG 与制造本体 AI Agent（LangGraph 双图 + PyMilvus + PG Checkpoint + Ragas + 飞书/企微双通道），提纯 512 MB 手册为 3,896 条结构化 SKU 与 389 色卡，并通过三层护栏与降级链路保障核心查价零幻觉、不中断。',
       '深入国内外生产一线解决真实痛点：独立交付「越南海外工厂智能报价、2D 排板与 5 策略 3D 装箱工作台」（218 KB 内核 + 自研 AABB 3D 透视渲染 + HTTP 409 乐观锁 + 47 项原表对账）以及迭代至 v3.17 的「油漆车间全链路扫码防呆 WMS」（0 npm 依赖 + 18,383 tx/s 强事务吞吐 + 电子秤锁稳 + 5 角色 RBAC + 32 错误码解困闭环 + 35 项并发/Fuzz 测试）。',
       '搭建 Temporal + 12+ Docker Worker 文档微服务平台与协议级 ERP/MES 自动录单及 PDF 反查引擎，将 11 MB 排产大表解析提速 192x（160.7s -> 0.84s），沉淀 389+ 单测、101 单历史金样本与 394 表 7 对象制造本体。',
-      '独立打造「本地客户沟通沉淀与 AI 需求无损转交工作台」（127.0.0.1 + Swift 端侧离线 ASR）、零外部依赖 QA Gate 发布门禁中台与跨主机硬件功耗监控系统。',
+      '构建 16 仓统一门禁（38/38 PASS）与 41 例离线黄金回归底座，完成 10 项核心服务行为等价影子重构与零故障切换及 120 份 Nginx/systemd 零漂移治理；脱敏开源 agent-eval-kit v2.0.0、ontosql-harness、im-agent-gateway 与 fde-delivery-playbook。',
     ],
   },
   {

@@ -86,7 +86,7 @@ export function ProjectDrawer({
               </h2>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
               {project.repoUrl && (
                 <a
                   href={project.repoUrl}
@@ -104,6 +104,24 @@ export function ProjectDrawer({
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </a>
               )}
+              {project.companionRepos?.map((repo) => (
+                <a
+                  key={repo.url}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 border px-2.5 font-mono text-[11px] font-medium transition-colors"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--border-hairline)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <Github className="h-3 w-3" strokeWidth={1.5} />
+                  <span>{repo.label}</span>
+                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+                </a>
+              ))}
               <button
                 type="button"
                 onClick={onClose}
