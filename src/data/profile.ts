@@ -202,9 +202,9 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   },
   {
     id: 'tests',
-    value: '512+',
+    value: '700+',
     label: '全栈自动化单测与回归基线',
-    detail: '196 PDF 反查 + 193 ERP 预检 + 47 海外核价 + 35 WMS 并发/Fuzz + 41 黄金回归（16 仓 38/38 门禁通过）',
+    detail: '196 PDF 反查 + 227 ERP 预检 + 96 协作看板 + 62 WMS + 47 海外核价 + 41 黄金回归（17 仓 50/50 门禁 + 258 接口契约零漂移）',
   },
 ];
 
@@ -722,7 +722,7 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
     title: '油漆车间四角色极简扫码领退料与质量守恒闭环链路',
     summary:
       '专为油漆车间一线打造的零依赖（0 npm 包）高可靠扫码防呆仓管系统：打通主管下单、调色配料、电子秤锁稳称重、仓库门禁扫码出库与喷漆工复秤退库全链路，通过 32 项错误码闭环与共用原料池质量守恒彻底消灭车间账实漂移。',
-    slaNote: '0 npm 依赖 · Node >=22.5 + node:sqlite · 5 角色 RBAC · 35 项并发/Fuzz 单测',
+    slaNote: '0 npm 依赖 · Node >=22.5 + node:sqlite · 5 角色 RBAC · 62 项全量单测',
     nodes: [
       {
         id: 'pw-order',
@@ -829,13 +829,13 @@ export const ARCHITECTURE_PIPELINES: ArchitecturePipeline[] = [
         invariants: [
           '看板超时催办内置 30 分钟去重冷却，避免一线群聊消息轰炸',
           '按单精准核算真实净耗漆重量与金额并导出 CSV，支撑工厂精细化成本复盘',
-          '35 项自动化单测（含并发与综合 Fuzz 压测，4.61s 全过）护航状态机零回归',
+          '62 项自动化单测（含并发双花、综合 Fuzz 压测与状态机回归）护航零回归',
         ],
         samplePayload: `{
   "wecom_cooldown_min": 30,
   "cost_export": "order_paint_cost_202611.csv",
   "vault_backup": "ENCRYPTED_OK",
-  "tests": "35/35 PASS (4.61s)"
+  "tests": "62/62 PASS"
 }`,
       },
     ],
@@ -1017,7 +1017,7 @@ export const SYSTEM_BENCHMARKS: SystemBenchmarkCard[] = [
     metrics: [
       { label: '单笔事务 P50 / P95 / P99', value: '0.039 / 0.132 / 0.177 ms' },
       { label: '冷启建库 + 1,000 桶初始化', value: '1.93 ms' },
-      { label: '并发 / 双花 / Fuzz 套件', value: '35 / 35 PASS (4.61s)' },
+      { label: '并发 / 双花 / Fuzz 套件', value: '62 / 62 PASS' },
     ],
     method: '实测口径：Node >=22.5 内置 node:sqlite WAL + 500 笔原子出库基准 + node --test',
   },
@@ -1059,18 +1059,18 @@ export const VERIFICATION_COVERAGE: CoverageItem[] = [
   {
     id: 'wms-fuzz',
     module: '油漆 WMS 状态机与 Fuzz 回归（SYS-04）',
-    count: 35,
+    count: 62,
     unit: '项单测',
-    target: 35,
-    note: '覆盖 14 类车间场景、并发双花竞态、物理质量守恒与 32 错误码闭环（4.61s）',
+    target: 62,
+    note: '覆盖 14 类车间场景、并发双花竞态、物理质量守恒与 32 错误码闭环',
   },
   {
     id: 'qa-suites',
     module: '多仓统一门禁与离线黄金回归（SYS-06）',
-    count: 38,
+    count: 50,
     unit: '项门禁',
-    target: 38,
-    note: '覆盖 16 仓并行/串行隔离门禁（38/38 PASS）与 41 例离线黄金回归（agent-eval-kit v2.0.0）',
+    target: 50,
+    note: '覆盖 17 仓并行/串行与容器隔离门禁（50/50 PASS）、41 例离线黄金回归与 15 组 258 接口契约零漂移（agent-eval-kit v2.1.0）',
   },
 ];
 
@@ -1275,7 +1275,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: '运行时依赖 / 模块', value: '0 npm · 10 子域' },
       { label: '强事务实测吞吐', value: '18,383 tx/s' },
-      { label: '并发与 Fuzz 回归', value: '35 / 35 PASS' },
+      { label: '并发与 Fuzz 回归', value: '62 / 62 PASS' },
     ],
     stack: [
       'Node.js >=22.5 ESM',
@@ -1294,7 +1294,7 @@ export const PROJECTS: ProjectItem[] = [
       '一线极致移动端体验（v3.17）：打造 Glacier Sapphire 浅色工业 UI（Apple Wallet 风格工单卡 + 悬浮扫码 Dock + 语音/触觉反馈），结合 ETag 304 弱网同步、懒加载 jsQR、按单成本 CSV 导出与企微 30 分钟冷却催办。',
     ],
     highlights: [
-      '全部使用原生 node --test 构建 35 项测试套件（4.61s 全通过，涵盖并发双花、综合 Fuzz 压测与 14 类真实车间场景），零外部依赖一条命令即启。',
+      '全部使用原生 node --test 构建 62 项测试套件（涵盖并发双花、综合 Fuzz 压测与 14 类真实车间场景），零外部依赖一条命令即启。',
       '从一线员工实际吐槽出发持续打磨 17 个版本（标签复打、按入库重量定桶规格、超上限弹窗补原因），真正做到车间师傅戴手套也能 2 秒扫码上手。',
     ],
     productDecisions: [
@@ -1306,7 +1306,7 @@ export const PROJECTS: ProjectItem[] = [
     deliverables: [
       '零依赖 10 模块 v3 WMS 服务端与三端界面',
       '5 角色 RBAC 矩阵与 32 错误码闭环体系',
-      '35 项并发/Fuzz 单测与加密自动备份方案',
+      '62 项并发/Fuzz 单测与加密自动备份方案',
     ],
     repoUrl: 'https://github.com/zizixiuxiu/zero-dep-workshop-wms',
     companionRepos: [
@@ -1352,45 +1352,45 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p4',
     code: 'SYS-06',
-    title: '多仓统一回归门禁、影子重构与 AI Agent 评测中台（v2.0）',
-    subtitle: '16 仓 38/38 门禁 · 41 例离线黄金回归 · 10 服务影子重构切换 · agent-eval-kit v2.0.0',
+    title: '多仓统一回归门禁、影子重构与 AI Agent 评测中台（v2.1）',
+    subtitle: '17 仓 50/50 门禁 · 258 接口契约零漂移 · 15 服务影子重构 · agent-eval-kit v2.1.0',
     category: '业务系统与中台',
     featured: false,
     year: '2026',
     role: '独立设计与开源发布',
     summary:
-      '融合制造数据中台 QA Gate（SHA-256 沙盒与金样本回放）与统一多仓工程门禁底座：支撑 16 个仓库 38/38 项门禁并行/串行隔离执行与 41 例离线黄金回归，驱动 10 项线上核心服务完成行为等价影子重构与零故障切换，并将通用能力脱敏开源为 agent-eval-kit v2.0.0（Python 3.11/3.12 CI 绿灯，93% 覆盖率）。',
+      '融合制造数据中台 QA Gate（SHA-256 沙盒与金样本回放）与统一多仓工程门禁底座：支撑 17 个仓库 50/50 项门禁（48 快速 + 2 容器）与 41 例离线黄金回归、15 组 258 接口契约自动对账零漂移，驱动 15 项线上服务/前后端完成行为等价影子重构（清理 7,501 行冗余代码，协作看板消除 N+1 并经 Brotli 压至 99 KB；另在影子验证完成 10 端口单进程收敛空载 RSS -94.5% 与 4 个单文件 HTML 拆至 <=592L），并将通用能力脱敏开源为 agent-eval-kit v2.1.0。',
     metrics: [
-      { label: '统一门禁 / 黄金回归', value: '38/38 · 41 例' },
-      { label: '影子重构上线服务', value: '10 / 10 零故障' },
-      { label: '开源单测覆盖率', value: '93% (Py 3.11/3.12)' },
+      { label: '统一门禁 / 黄金回归', value: '50/50 · 41 例' },
+      { label: '接口契约 / 配置治理', value: '258 接口 · 120 份' },
+      { label: '影子重构 / 代码瘦身', value: '15 服务 · -7,501L' },
     ],
     stack: [
       'Python 3.11+',
-      'agent-eval-kit v2.0',
-      'Process-Group Isolation',
+      'agent-eval-kit v2.1',
+      'API Contract Gate',
+      'HTML Parity Gate',
       'Shadow HTTP Diff',
       'Zero-Comment Gate',
-      'SQLite / SHA-256',
     ],
     problem:
-      '跨多服务（Python/JS/容器）演进与 AI 辅助重构中，脚本修改极易引入行为漂移、超时子进程泄漏、注释文档腐化或静默破坏历史订单齐套口径；同时 Prompt 与模型迭代缺乏零成本可复现的回归门禁。',
+      '跨多服务（Python/JS/容器）演进与 AI 辅助重构中，脚本修改极易引入行为漂移、接口文档腐化、超时子进程泄漏或静默破坏历史订单齐套口径；同时 Prompt 与模型迭代缺乏零成本可复现的回归门禁。',
     architecture: [
       '多仓门禁执行器（aekit gates）：支持 YAML/JSON 清单与并行/exclusive 串行隔离；以 start_new_session=True 启动并在超时时发送 SIGKILL 清理整个进程组，杜绝后台孙进程泄漏。',
-      '纯 Python 零注释门禁（aekit lint-comments）：基于 tokenize + ast.get_docstring 审查 Python，内置 JS/MJS 词法状态机（处理字符串、嵌套模板字符串 ${...}、正则与除法区分、shebang 控制）。',
-      '影子 HTTP 等价对比与防注入审计台账（aekit shadow-diff / aekit trail）：支持任意层级忽略易变键对比生产/影子响应；TSV 追加台账清洗控制字符并对 = + - @ 前缀转义防公式注入。',
-      'AI Agent 确定性回归与 VCR 回放（agent-eval-kit v2.0.0）：8 项确定性评分器（含强制 math.isfinite 防 NaN/Inf 绕过的 numeric_close）、SHA-256 Cassette 回放及 KV Prefix 上下文静态审计。',
+      '纯 Python 零注释与接口契约门禁（aekit lint-comments / lint-contracts）：AST/词法状态机拦截 PY/JS/MJS 冗余注释与文档串，并自动对账文档契约与实际路由，守住 15 组 258 接口零漂移。',
+      '影子等价与模块化前端校验（aekit shadow-diff / check-html-parity / trail）：对比生产/影子 HTTP JSON（忽略嵌套易变键）、验证模块化拆分后 HTML 的占位符/DOM ID/事件与 API 路径等价性，TSV 审计台账防公式注入。',
+      'AI Agent 确定性回归与 VCR 回放（agent-eval-kit v2.1.0）：8 项确定性评分器（含防 NaN/Inf 的 numeric_close）、SHA-256 Cassette 回放及 KV Prefix 上下文静态审计。',
     ],
     highlights: [
-      '驱动 10 项生产服务完成影子隔离重构、独立对抗审查与零故障分批切换，配合 120 份 Nginx/systemd 配置零漂移校验。',
-      '脱敏开源为 MIT 许可的 agent-eval-kit v2.0.0，通过 ruff、mypy --strict（13 模块）、pytest（93% 覆盖率）及 GitHub Actions 双版本 CI。',
+      '驱动 15 项生产服务完成影子隔离重构、独立对抗审查与零故障切换，净减 7,501 行过期脚本；协作看板消除 N+1（<40ms）且 Brotli 包 507 KB -> 99 KB；影子验证完成 10 端口单进程收敛（空载 RSS 643.7 -> 35.6 MB）与 4 个单文件 HTML 模块化拆分（<=592L）。',
+      '脱敏开源为 MIT 许可的 agent-eval-kit v2.1.0，通过 ruff、mypy --strict、pytest 与 GitHub Actions Python 3.11/3.12 CI。',
     ],
     outcome:
-      '统一收口 AI Agent Prompt 回归与传统多仓工程质量门禁，上线前一键验证全部关键不变量并保留不可篡改回滚证据。',
+      '统一收口 AI Agent Prompt 回归、API 契约防漂移、前端拆分校验与传统多仓工程质量门禁，上线前一键验证全部关键不变量并保留不可篡改回滚证据。',
     deliverables: [
-      '多仓门禁执行器与 41 例离线黄金回归套件',
-      '10 服务行为等价影子重构与回滚基线',
-      '开源 CLI 工具包 agent-eval-kit v2.0.0',
+      '多仓门禁执行器、258 接口契约门禁与 41 例离线黄金回归套件',
+      '15 服务行为等价影子重构、Batch 2 影子验证与 120 份零漂移基线',
+      '开源 CLI 工具包 agent-eval-kit v2.1.0',
     ],
     repoUrl: 'https://github.com/zizixiuxiu/agent-eval-kit',
     companionRepos: [
@@ -1601,7 +1601,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     summary: '注重确定性与可验证性，具备生产服务器独立运维、安全收敛与秒级回滚实战能力。',
     items: [
       { name: 'python-calamine / MinerU / pdftotext', usage: 'Rust 引擎 192x 大表提速（160.7s -> 0.84s）与跨行 PDF 审计' },
-      { name: '金样本门禁、影子重构与零漂移治理', usage: '16 仓进程组隔离门禁（38/38）、41 例黄金回归、Shadow HTTP Diff 与 120 份配置零漂移' },
+      { name: '金样本门禁、契约防漂移与零漂移治理', usage: '17 仓 50/50 门禁、41 例黄金回归、258 接口契约对账、HTML 等价校验与 120 份配置零漂移' },
       { name: 'Linux / systemd / Git 裸库回滚', usage: '22 项定时巡检、每日自动快照、OnFailure 飞书告警与秒级回滚' },
       { name: '内网安全与跨 OS 交付', usage: 'Tailscale 用户态接入、Samba/回环端口收敛与双机闭环' },
     ],
@@ -1618,9 +1618,9 @@ export const EXPERIENCE_TIMELINE: TimelineItem[] = [
     scope: '国内外制造基地数字化与 AI 中枢（Agentic RAG / 越南海外核价装箱 / 油漆防呆 WMS / 分布式平台）',
     highlights: [
       '独立落地生产级企业 RAG 与制造本体 AI Agent（LangGraph 双图 + PyMilvus + PG Checkpoint + Ragas + 飞书/企微双通道），提纯 512 MB 手册为 3,896 条结构化 SKU 与 389 色卡，并通过三层护栏与降级链路保障核心查价零幻觉、不中断。',
-      '深入国内外生产一线解决真实痛点：独立交付「越南海外工厂智能报价、2D 排板与 5 策略 3D 装箱工作台」（218 KB 内核 + 自研 AABB 3D 透视渲染 + HTTP 409 乐观锁 + 47 项原表对账）以及迭代至 v3.17 的「油漆车间全链路扫码防呆 WMS」（0 npm 依赖 + 18,383 tx/s 强事务吞吐 + 电子秤锁稳 + 5 角色 RBAC + 32 错误码解困闭环 + 35 项并发/Fuzz 测试）。',
+      '深入国内外生产一线解决真实痛点：独立交付「越南海外工厂智能报价、2D 排板与 5 策略 3D 装箱工作台」（218 KB 内核 + 自研 AABB 3D 透视渲染 + HTTP 409 乐观锁 + 47 项原表对账）以及迭代至 v3.17 的「油漆车间全链路扫码防呆 WMS」（0 npm 依赖 + 18,383 tx/s 强事务吞吐 + 电子秤锁稳 + 5 角色 RBAC + 32 错误码解困闭环 + 62 项并发/Fuzz 测试）。',
       '搭建 Temporal + 12+ Docker Worker 文档微服务平台与协议级 ERP/MES 自动录单及 PDF 反查引擎，将 11 MB 排产大表解析提速 192x（160.7s -> 0.84s），沉淀 389+ 单测、101 单历史金样本与 394 表 7 对象制造本体。',
-      '构建 16 仓统一门禁（38/38 PASS）与 41 例离线黄金回归底座，完成 10 项核心服务行为等价影子重构与零故障切换及 120 份 Nginx/systemd 零漂移治理；脱敏开源 agent-eval-kit v2.0.0、ontosql-harness、im-agent-gateway 与 fde-delivery-playbook。',
+      '构建 17 仓统一门禁（50/50 PASS）、41 例离线黄金回归与 15 组 258 接口契约防漂移底座，完成 15 项服务行为等价影子重构（净删 7,501 行冗余代码，协作看板消除 N+1 + Brotli 507KB->99KB，并在影子验证完成 10 端口单进程收敛空载 RSS -94.5% 与 4 个单文件 HTML 拆至 <=592L）及 120 份配置零漂移治理；脱敏开源 agent-eval-kit v2.1.0、ontosql-harness、im-agent-gateway 与 fde-delivery-playbook。',
     ],
   },
   {
